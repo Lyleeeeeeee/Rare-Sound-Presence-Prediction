@@ -1,0 +1,8 @@
+# Main benchmark: exact direct-dependency versions from the tested environment.
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+soundfile==0.14.0
+PyYAML==6.0.3
+torch==2.14.1
+transformers==4.57.6
