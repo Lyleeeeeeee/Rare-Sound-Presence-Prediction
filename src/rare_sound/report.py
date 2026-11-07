@@ -1,4 +1,4 @@
-"""Summarize the five report methods from saved presence predictions."""
+"""Summarize exactly the seven report models from saved presence predictions."""
 
 import argparse
 import csv
@@ -7,13 +7,9 @@ import numpy as np
 
 from .runtime import PATHS
 
-METHODS = {
-    "global3": "CLAP + linear",
-    "mean15": "Window mean + linear",
-    "max15": "Window max pooling",
-    "attention15": "Window attention pooling",
-    "lora15": "LoRA + attention",
-}
+from .models import MODEL_SPECS
+
+METHODS = {name: spec.label for name, spec in MODEL_SPECS.items()}
 TASKS = ["glassbreak", "gunshot", "babycry"]
 METRICS = [
     "accuracy",
@@ -28,13 +24,13 @@ METRICS = [
 
 
 def extract(record):
-    metrics = record["test_metrics"]
+    metrics = record["metrics"]
     operating = metrics["operating"]
     return {
-        "accuracy": operating["val_accuracy"]["accuracy"],
-        "f1": operating["val_accuracy"]["f1"],
+        "accuracy": operating["accuracy"]["accuracy"],
+        "f1": operating["accuracy"]["f1"],
         "ap": metrics["ap"],
-        "auroc": metrics["auc"],
+        "auroc": metrics["auroc"],
         "val1_recall": operating["val1"]["recall"],
         "val1_fpr": operating["val1"]["fpr"],
         "val5_recall": operating["val5"]["recall"],
@@ -44,13 +40,18 @@ def extract(record):
 
 def summarize(task_results):
     rows = []
+    for task in TASKS:
+        actual = [(r["model"], r["seed"]) for r in task_results[task]["results"]]
+        expected = [(name, seed) for name in METHODS for seed in [0, 1, 2]]
+        if len(actual) != len(expected) or set(actual) != set(expected):
+            raise ValueError(f"Expected exactly seven models and seeds0/1/2: {task}")
     for method in METHODS:
         by_task = {}
         for task in TASKS:
             records = [
                 record
                 for record in task_results[task]["results"]
-                if record["arm"] == method
+                if record["model"] == method
             ]
             if not records or len({r["seed"] for r in records}) != len(records):
                 raise ValueError(f"Missing or duplicate runs: {task}/{method}")
@@ -72,7 +73,7 @@ def summarize(task_results):
                 else:
                     values.append([by_task[task][seed][metric] for metric in METRICS])
             values = np.asarray(values, dtype=float)
-            row = {"method": method, "task": task, "seeds": len(seeds)}
+            row = {"model": method, "task": task, "seeds": len(seeds)}
             for index, metric in enumerate(METRICS):
                 row[metric] = float(values[:, index].mean())
                 if metric in ["accuracy", "f1", "ap", "auroc"]:
@@ -85,7 +86,7 @@ def summarize(task_results):
 
 def write_report(rows, output):
     output.mkdir(parents=True, exist_ok=True)
-    fields = ["method", "task", "seeds"]
+    fields = ["model", "task", "seeds"]
     for metric in METRICS:
         fields.append(metric)
         if metric in ["accuracy", "f1", "ap", "auroc"]:
@@ -94,11 +95,11 @@ def write_report(rows, output):
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
-    lookup = {(row["method"], row["task"]): row for row in rows}
+    lookup = {(row["model"], row["task"]): row for row in rows}
     lines = [
         "# Official 30-second presence prediction",
         "",
-        "All values are percentages. Neural results average five independent seeds; they are not an ensemble.",
+        "All values are percentages. Results average three independent seeds (0/1/2); they are not an ensemble.",
         "",
         "| Method | Glass accuracy | Gunshot accuracy | Baby cry accuracy | Macro accuracy | Macro F1 | Macro AP | Macro AUROC |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -139,17 +140,19 @@ def main():
         action="store_true",
         help="Use the included selected-method predictions",
     )
+    from pathlib import Path
+    parser.add_argument("--out", type=Path, help="Report output directory")
     args = parser.parse_args()
     tasks = {}
     for task in TASKS:
         path = (
             PATHS.root / "results/predictions" / f"{task}.json"
             if args.snapshot
-            else PATHS.run_dir / "artifacts" / task / "results.json"
+            else PATHS.run_dir / "predictions" / f"{task}.json"
         )
         tasks[task] = json.loads(path.read_text())
     rows = summarize(tasks)
-    output = PATHS.run_dir / "reports"
+    output = args.out or PATHS.run_dir / "reports"
     write_report(rows, output)
     print(
         f"Wrote {len(METHODS)} methods / {len(rows)} class-and-macro rows to {output}"

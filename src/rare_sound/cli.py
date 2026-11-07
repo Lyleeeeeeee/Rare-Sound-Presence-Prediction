@@ -1,5 +1,4 @@
-"""Small entry point; heavyweight dependencies are imported only when needed."""
-
+"""Small workflow entry point; --help and models do not load torch or weights."""
 import argparse
 from dataclasses import asdict
 import importlib
@@ -7,71 +6,43 @@ import json
 import os
 import subprocess
 import sys
+
 from .paths import PROJECT_ROOT, load_paths, missing_assets
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(
-        description="Official 30s rare-sound presence workflow"
-    )
-    parser.add_argument("--paths", help="Local asset-path JSON file")
-    parser.add_argument("--run-dir", help="Separate output directory for this run")
-    parser.add_argument(
-        "--device", choices=["cpu", "mps", "cuda"], help="Override compute device"
-    )
-    parser.add_argument(
-        "command",
-        choices=[
-            "check",
-            "assets",
-            "pipeline",
-            "report",
-            "test",
-        ],
-    )
-    parser.add_argument(
-        "arguments", nargs=argparse.REMAINDER, help="Arguments for the selected command"
-    )
+    parser = argparse.ArgumentParser(description='Seven-model official30 presence study')
+    parser.add_argument('--paths', help='External asset-path JSON')
+    parser.add_argument('--run-dir', help='Isolated output directory')
+    parser.add_argument('--device', choices=['cpu', 'mps', 'cuda'])
+    parser.add_argument('command', choices=['models', 'check', 'assets', 'cache', 'train',
+                                          'freeze', 'evaluate', 'report', 'test'])
+    parser.add_argument('arguments', nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
-    remainder = args.arguments
-    if args.paths:
-        os.environ["RARE_SOUND_PATHS"] = args.paths
-    if args.run_dir:
-        os.environ["RARE_SOUND_RUN_DIR"] = args.run_dir
-    if args.device:
-        os.environ["RARE_SOUND_DEVICE"] = args.device
-    if args.command == "check":
+    for name, value in [('RARE_SOUND_PATHS', args.paths), ('RARE_SOUND_RUN_DIR', args.run_dir),
+                        ('RARE_SOUND_DEVICE', args.device)]:
+        if value:
+            os.environ[name] = value
+    if args.command == 'models':
+        from .models import MODEL_SPECS
+        for name, spec in MODEL_SPECS.items():
+            print(f'{name}: {spec.label}')
+        return 0
+    if args.command == 'check':
         paths = load_paths()
         absent = missing_assets(paths)
-        print(
-            json.dumps(
-                {
-                    "paths": {k: str(v) for k, v in asdict(paths).items()},
-                    "missing": absent,
-                },
-                indent=2,
-            )
-        )
-        return 1 if absent else 0
-    if args.command == "test":
+        print(json.dumps(dict(paths={k: str(v) for k, v in asdict(paths).items()}, missing=absent), indent=2))
+        return int(bool(absent))
+    if args.command == 'test':
         environment = os.environ.copy()
-        environment["PYTHONPATH"] = (
-            str(PROJECT_ROOT / "src") + os.pathsep + environment.get("PYTHONPATH", "")
-        )
-        result = subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "unittest",
-                "discover",
-                "-s",
-                str(PROJECT_ROOT / "tests"),
-                "-v",
-            ],
-            env=environment,
-        )
-        return result.returncode
-    module_name = args.command
-    sys.argv = [f"rare_sound.{module_name}", *remainder]
-    importlib.import_module(f"rare_sound.{module_name}").main()
+        environment['PYTHONPATH'] = str(PROJECT_ROOT / 'src') + os.pathsep + environment.get('PYTHONPATH', '')
+        return subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s',
+                               str(PROJECT_ROOT / 'tests'), '-v'], env=environment).returncode
+    if args.command == 'freeze':
+        from .artifacts import freeze_fits
+        freeze_fits()
+        return 0
+    module = 'features' if args.command == 'cache' else args.command
+    sys.argv = [f'rare_sound.{module}', *args.arguments]
+    importlib.import_module(f'rare_sound.{module}').main()
     return 0

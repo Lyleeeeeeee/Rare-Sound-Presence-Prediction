@@ -77,10 +77,10 @@ class BenchmarkTests(unittest.TestCase):
 
     def test_test_scoring_gate_requires_all_locked_neural_fits(self):
         m = self.implementation()
-        expected = [("glassbreak", "attention15", 0), ("glassbreak", "lora15", 0)]
+        expected = [("glassbreak", "clap_15x4_self_attention_max", 0), ("glassbreak", "clap_15x4_lora_max", 0)]
         with self.assertRaises(ValueError):
             m.require_fits(
-                [dict(task="glassbreak", arm="attention15", seed=0, updates=360)],
+                [dict(task="glassbreak", arm="clap_15x4_self_attention_max", seed=0, updates=360)],
                 expected,
                 360,
             )

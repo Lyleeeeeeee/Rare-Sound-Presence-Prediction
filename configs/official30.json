@@ -1,50 +1,41 @@
 {
-  "experiment": "official30_presence_v1",
+  "experiment": "official30_seven_models",
   "tasks": [
     "glassbreak",
     "gunshot",
     "babycry"
   ],
+  "models": [
+    "mlp_2017",
+    "cnn_2017",
+    "clap_3x10_linear_max",
+    "clap_15x4_linear_max",
+    "clap_15x4_mlp_max",
+    "clap_15x4_self_attention_max",
+    "clap_15x4_lora_max"
+  ],
   "seeds": [
     0,
     1,
-    2,
-    3,
-    4
+    2
   ],
-  "main_windows": 15,
-  "window_seconds": 4,
   "clip_seconds": 30,
-  "sampling_rate": 48000,
-  "window_starts": "round(linspace(0,26*48000,count))",
-  "padding": "pad",
-  "padding_note": "Each short window right-zero-padded by CLAP processor to10s; no independent gain normalization or waveform repetition",
-  "global_baseline": "three consecutive10s CLAP embeddings; average then unit-normalize; C1 logistic regression",
-  "linear_arms": [
-    "global3",
-    "mean15"
-  ],
-  "neural_arms": [
-    "max15",
-    "attention15",
-    "lora15"
-  ],
   "optimizer_updates": 360,
   "validation_every_updates": 24,
   "effective_batch_clips": 32,
-  "microbatch_clips": 4,
+  "clap_microbatch_clips": 4,
+  "mlp_microbatch_clips": 32,
+  "cnn_microbatch_clips": 4,
   "head_lr": 0.001,
   "lora_lr": 0.0001,
   "weight_decay": 0.0001,
   "rank": 4,
   "alpha": 4,
   "device": "mps",
-  "primary_checkpoint": "highest validation AP; earliest tie",
-  "primary_threshold": "highest validation accuracy; highest threshold on ties",
-  "secondary_operating_points": [
+  "checkpoint_selection": "highest VAL AP; earliest tie",
+  "threshold_selection": "highest VAL accuracy; highest threshold on ties",
+  "low_fpr_budgets": [
     0.01,
     0.05
-  ],
-  "split_rule": "official patched devtrain/train, devtest/validation, evaltest/test; no waveform regeneration; no new artificial interference",
-  "selection_note": "Fixed official 30-second presence protocol; all model and threshold selection uses validation data."
+  ]
 }

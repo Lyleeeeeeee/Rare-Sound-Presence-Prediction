@@ -1,5 +1,4 @@
-"""The release configuration must represent the intended five-method study."""
-
+"""The published configuration must enable exactly seven report methods."""
 import json
 from pathlib import Path
 import unittest
@@ -8,16 +7,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ScopeTests(unittest.TestCase):
-    def test_only_the_report_methods_are_enabled(self):
-        path = ROOT / "configs/official30.json"
-        self.assertTrue(path.exists(), "Focused experiment configuration is missing")
-        config = json.loads(path.read_text())
-        self.assertEqual(config["linear_arms"], ["global3", "mean15"])
-        self.assertEqual(config["neural_arms"], ["max15", "attention15", "lora15"])
-        self.assertEqual(config["clip_seconds"], 30)
-        self.assertEqual(config["main_windows"], 15)
-        self.assertEqual(config["seeds"], [0, 1, 2, 3, 4])
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_only_seven_models_and_three_paired_seeds_are_enabled(self):
+        config = json.loads((ROOT / 'configs/official30.json').read_text())
+        self.assertEqual(config['seeds'], [0, 1, 2])
+        self.assertEqual(config['models'], ['mlp_2017', 'cnn_2017', 'clap_3x10_linear_max',
+            'clap_15x4_linear_max', 'clap_15x4_mlp_max',
+            'clap_15x4_self_attention_max', 'clap_15x4_lora_max'])
