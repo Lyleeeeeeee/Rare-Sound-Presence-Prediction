@@ -86,6 +86,7 @@ The max/attention comparison uses the same local views and shared head structure
 - `data/official30/`: recording manifest and audio-download checksums.
 - `results/`: selected predictions and report tables.
 - `tests/`: numerical, protocol, aggregation, and path-isolation checks.
+- [`analysis/data_analysis/`](analysis/data_analysis/): reproducible TRAIN/VAL statistics, report figures, and a LaTeX snippet; no audio or model weights required. Its README gives the command and plotting dependency.
 
 ## References
 
