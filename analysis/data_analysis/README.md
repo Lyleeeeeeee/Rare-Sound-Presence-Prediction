@@ -13,14 +13,24 @@ python analysis/data_analysis/analyze.py
 
 The default input is `data/official30/manifest.json`. To select another path, use `--manifest PATH`; `--out DIR` selects the output directory. The only additional plotting dependency is Matplotlib (the project already uses NumPy). No audio or pretrained weights are needed.
 
-## Main report figure
+## Report figures
 
-Use `data_overview.pdf`, a vector figure designed for the full 5.5-inch report width. The PNG is provided for preview. Two aligned panels show:
+`data_overview.pdf` combines recording-level label balance with target-duration distributions. `target_duration.pdf` is a larger duration-focused alternative. Both have PNG previews and vector PDF exports.
 
-1. Positive recording fractions, with labels giving positive / total recording counts. The pale remainder is the negative fraction.
-2. Annotated target-event duration among positive recordings only. Boxes show the interquartile range, center lines the median, and whiskers the full observed range.
+The duration figure uses two scales:
 
-TRAIN is navy; VAL is teal. The six rows use the existing official development training and validation splits. The caption is in `report_snippet.tex`.
+1. A 30-second length reference compares a full recording with the longest observed positive TRAIN/VAL target duration: 5.10 s, or 17% of the recording. This is a length comparison, not a visualization of event onset.
+2. Enlarged 0--6 second profiles show the duration distributions of glass breaking, gunshot and baby crying. TRAIN is above each baseline in navy; VAL is below in teal. Profile heights give fractions per 0.2-second bin, normalized within class/split, with the same vertical scale across groups. White dots and numeric labels mark exact sample medians.
+
+These are empirical histograms, not smoothed density estimates. This shows the observed tails without adding artificial modes or extending the distributions beyond their data. Each of the 1,490 positive TRAIN/VAL mixtures contributes one duration. Negative mixtures and TEST data are excluded from the duration distributions.
+
+`duration_plot.py` defines the plot layouts; `analyze.py` remains the main entry point. Reproduce the focused numerical checks with:
+
+```bash
+python -m unittest discover -s analysis/data_analysis -p test_duration_plot.py -v
+```
+
+The suggested report paragraph and updated figure caption are in `report_snippet.tex`.
 
 ## Exact findings
 
@@ -54,7 +64,10 @@ EBR is event-to-background ratio, not automatically the SNR of the entire 30-sec
 - `analyze.py`: concise analysis and plotting code, with checks for duplicate recordings, binary labels, valid durations, and complete EBR counts.
 - `summary.csv`: one row per class/split; fractions use the 0--1 scale and durations use seconds.
 - `summary.json`: the same data, denominators, and the exact source-manifest SHA-256.
-- `data_overview.pdf/png`: recommended main figure.
+- `data_overview.pdf/png`: combined label-balance and duration figure.
+- `target_duration.pdf/png`: duration-focused figure with a 30-second reference.
+- `duration_plot.py`: empirical profile and layout definitions.
+- `test_duration_plot.py`: population and histogram probability checks.
 - `ebr_distribution.pdf/png`: optional EBR figure.
 - `report_snippet.tex`: a short data-analysis paragraph and figure environment; adapt the figure path to the Overleaf project.
 

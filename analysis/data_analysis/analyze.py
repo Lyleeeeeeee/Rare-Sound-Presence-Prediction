@@ -45,39 +45,12 @@ def summarize(records):
 
 
 def plot_overview(rows, durations, out):
-    plt.rcParams.update({"font.size": 10, "axes.titlesize": 10,
-                         "axes.labelsize": 10, "xtick.labelsize": 9,
-                         "ytick.labelsize": 9, "pdf.fonttype": 42,
-                         "axes.spines.top": False, "axes.spines.right": False})
-    fig, axes = plt.subplots(1, 2, figsize=(5.5, 2.6), sharey=True,
-                             gridspec_kw={"width_ratios": [1, 1.12]})
-    y = np.array([5.6, 4.8, 3.6, 2.8, 1.6, .8])
-    colors = [COLORS[r["split"]] for r in rows]
-    axes[0].barh(y, 100, height=.6, color="#EDF0F2")
-    axes[0].barh(y, [100*r["positive_fraction"] for r in rows], height=.6, color=colors)
-    for pos, row in zip(y, rows):
-        axes[0].text(25, pos, f"{row['positive']}/{row['recordings']}",
-                     ha="center", va="center", color="white", fontsize=9)
-    axes[0].set(yticks=y, yticklabels=[f"{NAMES[r['task']]} {r['split'].upper()}" for r in rows],
-                xlim=(0, 100), xticks=[0, 50, 100], xlabel="Positive recordings (%)",
-                title="(a) Recording labels")
-    boxes = axes[1].boxplot(durations, positions=y, widths=.48, orientation="horizontal",
-                            patch_artist=True, whis=(0, 100), showfliers=False,
-                            manage_ticks=False, medianprops={"color": "#172B3A", "linewidth": 1.4},
-                            whiskerprops={"color": "#8B979F"}, capprops={"color": "#8B979F"})
-    for box, color in zip(boxes["boxes"], colors):
-        box.set(facecolor=color, alpha=.65, edgecolor=color)
-    axes[1].set(xlim=(0, 5.4), xticks=[0, 2, 4], xlabel="Annotated duration (s)",
-                title="(b) Positive recordings only")
-    for ax in axes:
-        ax.set_ylim(.2, 6.2)
-        ax.grid(axis="x", color="#DCE2E6", linewidth=.6)
-        ax.set_axisbelow(True)
-        ax.tick_params(axis="y", length=0)
-    fig.subplots_adjust(left=.225, right=.99, top=.86, bottom=.2, wspace=.16)
-    for ext in ("pdf", "png"):
-        fig.savefig(out/f"data_overview.{ext}", dpi=220, bbox_inches="tight", pad_inches=.04)
-    plt.close(fig)
+    from duration_plot import plot_overview as draw_overview, plot_profiles
+
+    groups = {(row["task"], row["split"]): values
+              for row, values in zip(rows, durations)}
+    plot_profiles(groups, out)
+    draw_overview(rows, groups, out)
 
 
 def plot_ebr(rows, out):
