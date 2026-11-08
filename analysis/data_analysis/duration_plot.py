@@ -47,7 +47,7 @@ def plot_profiles(groups, output):
                linewidth=.7, zorder=4)
     ax.set(xlim=(0, 6), ylim=(.45, 3.55), xticks=range(7),
            yticks=positions, yticklabels=NAMES)
-    ax.set_xlabel('Target duration (s)', fontsize=10.5, labelpad=6)
+    ax.set_xlabel('Duration (s)', fontsize=10.5, labelpad=6)
     ax.tick_params(axis='x', labelsize=9, length=3, color='#B7C6CD')
     ax.tick_params(axis='y', labelsize=10.5, length=0, pad=10)
     ax.grid(axis='x', color='#E6ECEF', linewidth=.7)
@@ -59,12 +59,12 @@ def plot_profiles(groups, output):
     percentage = ax.secondary_xaxis('top', functions=(lambda s: 100*s/30,
                                                      lambda p: 30*p/100))
     percentage.set_xticks([0, 5, 10, 15, 20], ['0%', '5%', '10%', '15%', '20%'])
-    percentage.set_xlabel('Share of a 30-second recording', fontsize=9.5, labelpad=7)
+    percentage.set_xlabel('Share of 30 s (%)', fontsize=9.5, labelpad=7)
     percentage.tick_params(axis='x', labelsize=9, length=0, pad=4, colors='#687F8A')
     percentage.spines['top'].set_visible(False)
-    fig.text(.04, .93, 'Target sound duration', fontsize=12.8, weight='bold')
-    fig.text(.04, .86, 'Positive mixtures · TRAIN + VAL pooled', fontsize=9.3, color='#687F8A')
-    fig.text(.96, .025, 'White dots: medians', ha='right', fontsize=8.2, color='#687F8A')
+    fig.text(.04, .93, 'Target duration distributions', fontsize=12.8, weight='bold')
+    fig.text(.04, .86, 'Positive train/validation mixtures', fontsize=9.3, color='#687F8A')
+    fig.text(.96, .025, 'Dots: medians', ha='right', fontsize=8.2, color='#687F8A')
     for name in ['target_duration', 'data_overview']:
         for extension in ['png', 'pdf']:
             fig.savefig(output / f'{name}.{extension}', dpi=220, facecolor='white')
