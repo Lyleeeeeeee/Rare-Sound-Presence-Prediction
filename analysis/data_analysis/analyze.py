@@ -45,12 +45,11 @@ def summarize(records):
 
 
 def plot_overview(rows, durations, out):
-    from duration_plot import plot_overview as draw_overview, plot_profiles
+    from duration_plot import plot_profiles
 
     groups = {(row["task"], row["split"]): values
               for row, values in zip(rows, durations)}
     plot_profiles(groups, out)
-    draw_overview(rows, groups, out)
 
 
 def plot_ebr(rows, out):

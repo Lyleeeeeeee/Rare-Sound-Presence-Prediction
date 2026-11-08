@@ -13,24 +13,24 @@ python analysis/data_analysis/analyze.py
 
 The default input is `data/official30/manifest.json`. To select another path, use `--manifest PATH`; `--out DIR` selects the output directory. The only additional plotting dependency is Matplotlib (the project already uses NumPy). No audio or pretrained weights are needed.
 
-## Report figures
+## Report figure
 
-`data_overview.pdf` combines recording-level label balance with target-duration distributions. `target_duration.pdf` is a larger duration-focused alternative. Both have PNG previews and vector PDF exports.
+`target_duration.pdf` shows one horizontal violin per target class. `data_overview.pdf` is an identical compatibility copy for existing report figure paths. PNG previews are included.
 
-The duration figure uses two scales:
+- Pool the positive TRAIN and VAL mixtures within each class:500 glass, 500 gunshot and 490 baby-cry mixtures. TEST and negative mixtures are excluded. The original split-specific statistics remain in `summary.csv` and `summary.json`.
+- Bottom axis: target duration in seconds. Top axis: the same duration as a percentage of a 30-second recording.
+- Violin width shows estimated density within each class; white dots mark the exact pooled medians: 0.84 s, 0.86 s and 2.04 s, respectively.
+- Density uses Scott-bandwidth Gaussian KDE, evaluated only between the observed minimum and maximum for each class. No violin extends beyond its observed durations. The maximum duration remains 5.10 s (17% of a recording).
 
-1. A 30-second length reference compares a full recording with the longest observed positive TRAIN/VAL target duration: 5.10 s, or 17% of the recording. This is a length comparison, not a visualization of event onset.
-2. Enlarged 0--6 second profiles show the duration distributions of glass breaking, gunshot and baby crying. TRAIN is above each baseline in navy; VAL is below in teal. Profile heights give fractions per 0.2-second bin, normalized within class/split, with the same vertical scale across groups. White dots and numeric labels mark exact sample medians.
+`duration_plot.py` contains the plotting code. `analyze.py` remains the main entry point and regenerates this figure along with the descriptive statistics and optional EBR figure. The figure deliberately summarizes the pooled class distributions; use the statistics table when discussing TRAIN/VAL differences.
 
-These are empirical histograms, not smoothed density estimates. This shows the observed tails without adding artificial modes or extending the distributions beyond their data. Each of the 1,490 positive TRAIN/VAL mixtures contributes one duration. Negative mixtures and TEST data are excluded from the duration distributions.
-
-`duration_plot.py` defines the plot layouts; `analyze.py` remains the main entry point. Reproduce the focused numerical checks with:
+Run the focused population checks with:
 
 ```bash
 python -m unittest discover -s analysis/data_analysis -p test_duration_plot.py -v
 ```
 
-The suggested report paragraph and updated figure caption are in `report_snippet.tex`.
+The suggested report paragraph and figure caption are in `report_snippet.tex`.
 
 ## Exact findings
 
@@ -64,10 +64,10 @@ EBR is event-to-background ratio, not automatically the SNR of the entire 30-sec
 - `analyze.py`: concise analysis and plotting code, with checks for duplicate recordings, binary labels, valid durations, and complete EBR counts.
 - `summary.csv`: one row per class/split; fractions use the 0--1 scale and durations use seconds.
 - `summary.json`: the same data, denominators, and the exact source-manifest SHA-256.
-- `data_overview.pdf/png`: combined label-balance and duration figure.
-- `target_duration.pdf/png`: duration-focused figure with a 30-second reference.
-- `duration_plot.py`: empirical profile and layout definitions.
-- `test_duration_plot.py`: population and histogram probability checks.
+- `data_overview.pdf/png`: compatibility copy of the main duration figure.
+- `target_duration.pdf/png`: simple class-duration violin figure.
+- `duration_plot.py`: pooled density visualization and layout.
+- `test_duration_plot.py`: population and class/split pooling checks.
 - `ebr_distribution.pdf/png`: optional EBR figure.
 - `report_snippet.tex`: a short data-analysis paragraph and figure environment; adapt the figure path to the Overleaf project.
 

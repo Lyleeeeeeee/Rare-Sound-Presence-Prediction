@@ -17,14 +17,11 @@ the main models receive presence labels without onset/offset supervision.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/data_overview.pdf}
-  \caption{Official TRAIN/VAL mixtures. Left: positive recording fractions,
-  labeled with positive/total counts. Right: empirical target-duration
-  profiles among positive mixtures only. TRAIN is above each baseline
-  in navy; VAL is below in teal. Profiles use 0.2-second bins, normalized
-  within each class and split with a shared vertical scale. White dots and
-  numeric labels mark medians. The upper length reference compares a full
-  30-second recording with the maximum target duration of 5.10 seconds;
-  event onset is not displayed. Each positive mixture contributes one
-  duration. Timing metadata is descriptive and is not used for training.}
+  \caption{Target-duration distributions among positive TRAIN and VAL
+  mixtures, pooled within each class. Violin width shows estimated
+  within-class density; white dots mark medians. The upper axis expresses
+  duration as a fraction of a 30-second recording. Each mixture contributes
+  one duration. TEST data are excluded, and timing metadata is descriptive
+  only, not training supervision.}
   \label{fig:data-overview}
 \end{figure}

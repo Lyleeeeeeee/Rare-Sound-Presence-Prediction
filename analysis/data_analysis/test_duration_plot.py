@@ -7,7 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analyze import summarize
-from duration_plot import empirical_profile
+import duration_plot
 
 
 class DurationPlotTests(unittest.TestCase):
@@ -27,12 +27,16 @@ class DurationPlotTests(unittest.TestCase):
         for group in durations:
             np.testing.assert_array_equal(group, [.7])
 
-    def test_bins_include_all_observations_without_float_boundary_artifacts(self):
-        values = np.array([.2, .6, .6 + 1e-15, 1.2, 5.1])
-        edges, fraction = empirical_profile(values)
-        self.assertEqual((float(edges[0]), float(edges[-1])), (0., 6.))
-        self.assertAlmostEqual(float(fraction.sum()), 1.)
-        self.assertAlmostEqual(float(fraction[3]), .4)
+    def test_pooled_display_retains_both_splits_within_each_class(self):
+        self.assertTrue(hasattr(duration_plot, 'pool_duration_groups'),
+                        'The simplified display needs an explicit pooling function')
+        groups = {}
+        for i, task in enumerate(['glassbreak', 'gunshot', 'babycry']):
+            groups[task, 'train'] = np.array([.5 + i, 1. + i])
+            groups[task, 'val'] = np.array([1.5 + i])
+        pooled = duration_plot.pool_duration_groups(groups)
+        for i, task in enumerate(['glassbreak', 'gunshot', 'babycry']):
+            np.testing.assert_array_equal(pooled[task], [.5 + i, 1. + i, 1.5 + i])
 
 
 if __name__ == '__main__':
