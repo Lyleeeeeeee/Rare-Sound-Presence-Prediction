@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 490 170] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2400 >>
+stream
+0.72 0.78 0.82 RG 0.8 w
+40 32 m 40 132 l S 40 32 m 220 32 l S 270 32 m 270 132 l S 270 32 m 450 32 l S
+0.88 0.91 0.93 RG
+40 52 m 220 52 l S 40 82 m 220 82 l S 40 112 m 220 112 l S
+270 52 m 450 52 l S 270 82 m 450 82 l S 270 112 m 450 112 l S
+0 0 0 rg
+BT /F1 9 Tf 78 150 Td (VAL1 threshold) Tj ET
+BT /F1 9 Tf 308 150 Td (VAL5 threshold) Tj ET
+BT /F1 8 Tf 5 136 Td (Recall %) Tj ET
+BT /F1 8 Tf 235 136 Td (Recall %) Tj ET
+BT /F1 8 Tf 95 14 Td (TEST FPR %) Tj ET
+BT /F1 8 Tf 325 14 Td (TEST FPR %) Tj ET
+BT /F1 7 Tf 35 28 Td (0) Tj ET BT /F1 7 Tf 35 78 Td (50) Tj ET BT /F1 7 Tf 35 128 Td (100) Tj ET
+BT /F1 7 Tf 265 28 Td (0) Tj ET BT /F1 7 Tf 265 78 Td (50) Tj ET BT /F1 7 Tf 265 128 Td (100) Tj ET
+BT /F1 7 Tf 37 18 Td (1) Tj ET BT /F1 7 Tf 125 18 Td (5) Tj ET BT /F1 7 Tf 211 18 Td (9) Tj ET
+BT /F1 7 Tf 267 18 Td (1) Tj ET BT /F1 7 Tf 355 18 Td (5) Tj ET BT /F1 7 Tf 441 18 Td (9) Tj ET
+0.44 0.51 0.59 rg 73.2 66.0 5 5 re f BT /F1 7 Tf 80 65 Td (MLP 67.02 / 2.58) Tj ET
+0.16 0.62 0.56 rg 67 66.7 5 5 re f BT /F1 7 Tf 42 55 Td (CNN 67.33 / 2.31) Tj ET
+0.30 0.47 0.66 rg 84 88.5 5 5 re f BT /F1 7 Tf 91 87 Td (Lim 78.27 / 3.20) Tj ET
+0.88 0.48 0.37 rg 62 82.6 5 5 re f BT /F1 7 Tf 43 92 Td (Phan 75.29 / 1.51) Tj ET
+0.44 0.51 0.59 rg 414 88.8 5 5 re f BT /F1 7 Tf 420 87 Td (MLP 78.40 / 7.20) Tj ET
+0.16 0.62 0.56 rg 416 88.8 5 5 re f BT /F1 7 Tf 391 79 Td (CNN 78.40 / 7.29) Tj ET
+0.30 0.47 0.66 rg 424 105.8 5 5 re f BT /F1 7 Tf 400 114 Td (Lim 86.89 / 7.69) Tj ET
+0.88 0.48 0.37 rg 398 107.4 5 5 re f BT /F1 7 Tf 369 117 Td (Phan 88.49 / 6.49) Tj ET
+endstream
+endobj
+trailer
+<< /Root 1 0 R /Size 6 >>
+startxref
+2324
+%%EOF

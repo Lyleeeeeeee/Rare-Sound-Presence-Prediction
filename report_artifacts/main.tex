@@ -1,0 +1,140 @@
+\documentclass{article}
+% Official course-linked NeurIPS 2026 style, copied without margin/font edits.
+% nonatbib permits the course-required alphabetic BibLaTeX citation style.
+\IfFileExists{neurips_2026.sty}{\usepackage[preprint,nonatbib]{neurips_2026}}{}
+\IfFileExists{neurips_2026.sty}{}{\usepackage[margin=0.72in]{geometry}\usepackage{times}\usepackage{microtype}}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{needspace}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\usepackage[backend=biber,style=alphabetic]{biblatex}\addbibresource{references.bib}
+
+\usepackage[hidelinks]{hyperref}
+
+\title{Efficient Rare Sound Event Detection with Pretrained Audio Models}
+\author{%
+  Feng Lin \\
+  Carnegie Mellon University \\
+  \texttt{fenglin@andrew.cmu.edu}
+  \and
+  Yixin Huang \\
+  Carnegie Mellon University \\
+  \texttt{yixinhu2@andrew.cmu.edu}
+}
+
+% MIDWAY REQUIREMENTS (course PDF, September 30, 2026, Section 3.3):
+% At most 3 pages of main text, including figures and tables.
+% References, appendices, and the contribution statement are excluded.
+% Normal deadline: November 11, 2026, 11:59 PM ET.
+% Piazza #50 specifies a November 13 late deadline and 3 shared project
+% grace days usable only across the midway and final reports.
+% This is an editable outline, not a completed report.
+% Midway scope: descriptive data analysis and simple presence baselines only.
+% Omitted experiments must not be misrepresented as unperformed.
+
+\begin{document}
+\maketitle
+\begin{center}\vspace{-1em}
+  \textbf{10-617 --- Midway Report}
+\end{center}
+
+\section{Introduction}
+% Rubric: 2 points. Motivate the problem, task, and dataset; briefly introduce
+% the data structure, architecture choice, and evaluation methods.
+Glass breaking, gunshots, and baby crying are brief events that can be masked by background sound. We study clip-level presence prediction on DCASE 2017 Task 2, whose fixed 30-second mixtures and three target classes provide a reproducible testbed \cite{DCASE2017challenge}. Unlike localization, presence detection asks whether a target occurs anywhere in a recording. A useful model must therefore preserve evidence from a short event while suppressing the much longer background. We compare compact log-mel baselines with adaptations of published temporal detectors.
+\section{Literature Review}
+% Rubric: 3 points. Discuss 3--4 closely related papers: problem, approach,
+% novelty, and relevance to our task or implementation. Use \cite{key}.
+
+
+The DCASE baseline provides MLP and CNN reference systems for rare-sound detection \cite{DCASE2017challenge}. Lim et al.'s first-place system combines spectral 1D convolution with a backward recurrent model to incorporate temporal context \cite{Lim2017}. Phan et al. combine convolution, attention, and weighted multi-task objectives to address imbalanced event detection \cite{Phan2017}. These designs motivate our temporal models and learned aggregation. However, both original systems use frame-level event supervision, whereas we train on clip-presence labels; our adapted systems are therefore not directly comparable with challenge leaderboard scores.
+
+
+
+\section{Methods and Model}
+% Rubric: 4 points. An implemented baseline is expected by midway.
+% Explain architecture choices, implementation, preprocessing, and metrics.
+\subsection{Data and prediction task}
+We use the official pre-generated 30-second mixtures~\cite{DCASE2017challenge}, treating glass breaking, gunshot, and baby crying as three independent binary tasks. The official devtrain and devtest partitions serve as TRAIN and VAL; the evaluation partition is held out as TEST, with 500 recordings per class. We preserve the provided mixtures and train using clip-presence labels only.
+
+\subsection{Descriptive data analysis}
+Positive events occupy only a small fraction of each recording. Median annotated durations in TRAIN/VAL are 0.84 s for glass, 0.86 s for gunshots, and 2.04 s for baby cries, corresponding to 2.8\%, 2.9\%, and 6.8\% of a 30-second clip. We use timing annotations only for this descriptive analysis, not for training. The large duration mismatch between target events and background motivates models that can identify informative temporal regions.
+
+\subsection{Reference baselines}
+All models share a 40-band Slaney log-mel frontend computed at 44.1 kHz with a 2048-point FFT, a 40-ms Hamming window, and a 20-ms hop (1,501 frames per clip). Per-band normalization statistics are fit on TRAIN and reused unchanged for VAL and TEST to avoid leakage. The MLP applies two 50-unit ReLU/dropout layers to five-frame contexts, providing a compact reference for local spectral patterns. The CNN stacks three 96-channel convolutional blocks and pools only over frequency, preserving temporal resolution for brief events. Both models emit frame-level logits, max-pool them into a clip score, and optimize clip-level binary cross-entropy (BCE). Max pooling matches the assumption that any event frame makes a clip positive, though a single spurious activation can also produce a false alarm. These are presence-oriented implementations rather than exact reproductions of the DCASE baseline.
+
+We also implement two adaptations inspired by challenge submissions. Lim's 1D-CRNN applies 1D convolution across spectral bins, followed by a two-layer backward LSTM that provides each frame representation with temporal context; frame scores are then max-pooled for clip prediction. Phan's AED-Net adaptation combines a time-frequency convolutional frontend with temporal convolutions and learned attention pooling, allowing the model to emphasize frames most informative for clip presence. For a consistent task comparison, both use our shared frontend, clip labels, and clip-level BCE. This differs from Lim's original 128-bin, frame-supervised setup and Phan's event-level weighted multi-task objective. The adaptations test whether recurrent context and attention help presence detection; they are neither exact replications nor capacity-controlled ablations.
+
+\subsection{Evaluation protocol}
+We train each model with AdamW for 360 updates (batch size 32, learning rate 0.001, weight decay 0.0001) using seeds 0, 1, and 2. Validation is performed every 24 updates, and we retain the checkpoint with the highest VAL average precision (AP), choosing the earliest checkpoint in a tie. All decision thresholds are selected using VAL only. On TEST, we report per-class accuracy and macro accuracy, F1, AP, and AUROC; we additionally measure recall and false-positive rate (FPR) at thresholds targeting 1\% and 5\% VAL FPR. TEST results are reserved for final evaluation and do not influence model or threshold selection.
+
+\section{Preliminary Results}
+% Rubric: 4 points. Include actual results, clearly labeled tables/figures.
+% Accuracy and loss curves are recommended; never invent missing curves.
+% Historical challenge outputs can be rescored as presence predictions in
+% a separate table group; do not mix official event F1 with presence F1.
+Figure~\ref{fig:results-overview} summarizes optimization and held-out performance, while Tables~\ref{tab:presence-results} and~\ref{tab:low-fpr-results} report the exact TEST metrics. Phan's AED-Net adaptation is strongest overall, reaching 91.42\% macro accuracy, 91.27\% macro F1, 97.28\% macro AP, and 96.76\% macro AUROC. Lim's 1D-CRNN adaptation ranks second on the aggregate metrics, while the MLP and CNN achieve similar macro accuracy. This ordering is consistent with temporal modeling benefiting sparse-event detection, although differences in capacity and optimization mean that the results do not isolate the effect of architecture alone.
+\begin{figure}[!htbp]
+  \centering
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering\includegraphics[width=\linewidth]{figures/training_curves.pdf}
+    \caption{Training BCE and validation AP.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering\includegraphics[width=\linewidth]{figures/test_metrics.pdf}
+    \caption{TEST accuracy and ranking metrics.}
+  \end{subfigure}
+  \caption{Training BCE and validation AP for Lim/Phan, averaged over nine class/seed runs (shading: one SD); and TEST accuracy/ranking metrics (colors follow Table~\ref{tab:presence-results}; error bars show seed SD for macro accuracy).}
+  \label{fig:results-overview}
+\end{figure}
+\begin{table}[!htbp]\centering\scriptsize\caption{TEST presence results (percent; higher is better). Lim and Phan are clip-presence adaptations of published event-detection architectures.}\label{tab:presence-results}\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrr}\toprule
+Model & Glass & Gunshot & Baby cry & Macro Acc. & Macro F1 & Macro AP & Macro AUROC\\
+ & Acc. & Acc. & Acc. & (mean $\pm$ SD) & & & \\\midrule
+Log-mel MLP & 92.80 & 83.60 & 83.13 & 86.51 $\pm$ 0.78 & 85.42 & 94.63 & 93.61\\
+Log-mel CNN & 93.80 & 73.80 & 92.87 & 86.82 $\pm$ 4.28 & 86.88 & 92.47 & 92.66\\
+Lim 1D-CRNN adaptation & 90.47 & 85.73 & 92.53 & 89.58 $\pm$ 1.08 & 89.30 & 96.51 & 96.04\\
+Phan AED-Net adaptation & 92.53 & 88.67 & 93.07 & 91.42 $\pm$ 0.42 & 91.27 & 97.28 & 96.76\\\bottomrule\end{tabular}}\end{table}
+\begin{table}[!htbp]\centering\scriptsize\caption{Low-false-positive operating points. Each threshold is selected on VAL at at most 1\% (VAL1) or 5\% (VAL5) FPR; entries are TEST recall / TEST FPR (percent).}\label{tab:low-fpr-results}\begin{tabular}{lrrrr}\toprule
+Model & VAL1 Recall & VAL1 FPR & VAL5 Recall & VAL5 FPR\\\midrule
+Log-mel MLP & 67.02 & 2.58 & 78.40 & 7.20\\
+Log-mel CNN & 67.33 & 2.31 & 78.40 & 7.29\\
+Lim 1D-CRNN adaptation & 78.27 & 3.20 & 86.89 & 7.69\\
+Phan AED-Net adaptation & 75.29 & 1.51 & 88.49 & 6.49\\\bottomrule\end{tabular}\end{table}
+
+The per-class results reveal useful specialization: Phan performs best on gunshots (88.67\%), whereas the CNN has the highest accuracy for glass (93.80\%) and baby cries (92.87\%). The low-FPR results further show that the strongest aggregate model need not be best at every operating point. At the threshold chosen for a 1\% VAL FPR, Lim obtains 78.27\% TEST recall with a 3.20\% TEST FPR; at the 5\% VAL target, Phan reaches 88.49\% recall with a 6.49\% TEST FPR. In both cases, the realized TEST FPR exceeds the validation target, so recall should be interpreted together with the false-alarm rate. The CNN also illustrates why accuracy alone is incomplete: its macro accuracy is marginally above the MLP's (86.82\% vs. 86.51\%), but its AP/AUROC are lower (92.47\%/92.66\% vs. 94.63\%/93.61\%), and its accuracy varies more across seeds (SD 4.28 vs. 0.78 points). This suggests that similar thresholded accuracy can conceal less reliable ranking and greater run-to-run variability.
+
+Across the nine class/seed runs, training BCE decreases from 0.496 to 0.165 for Lim and from 0.409 to 0.039 for Phan between updates 24 and 360. Over the same interval, mean validation AP increases from 0.900 to 0.977 and from 0.862 to 0.982, respectively. Validation AP nevertheless fluctuates at intermediate checkpoints rather than improving monotonically. The combination of falling training loss and strong final validation AP is encouraging, while the fluctuations support selecting checkpoints by validation AP instead of simply using the final update. These curves show averages across runs and should not be taken to mean every class and seed follows the same trajectory.
+
+\Needspace{8\baselineskip}
+\section{Evaluation of Preliminary Work}
+% Rubric: 2 points. Explain expectations, successes, failures, and plausible
+% reasons. Discuss capacity/view confounds and limits of inference.
+We expected temporal models to help detect brief, sparse events, and their stronger aggregate results are consistent with that expectation. The comparison is not controlled, however: model capacity, pooling, and optimization differ, and Lim/Phan are adaptations trained with clip-level supervision. The CNN's larger seed spread may indicate sensitivity to initialization or optimization, but three seeds are too few to identify the cause. Likewise, the higher TEST FPRs show that validation-selected operating points do not transfer perfectly. Seed standard deviations capture variation across training runs, not uncertainty across recordings, and our conclusions rely on a single TEST split. Additional seeds or resampling-based intervals, calibration analysis, per-class low-FPR curves, and comparisons matched for capacity and compute would make the evaluation more conclusive. For now, Phan is the strongest general-purpose baseline, while class-specific requirements may favor a different model.
+
+\section{Future Work}
+% Rubric: 2 points. Motivate techniques to improve the baseline and describe
+% how they will be implemented and evaluated. Original ideas or interesting
+% applications are strongly encouraged; no unsupported novelty claims.
+As future work, we will evaluate our CLAP-based temporal-window approach, which builds on contrastive language-audio pretraining \cite{Wu2022}; optional low-rank adaptation will follow LoRA \cite{Hu2021}. We will compare it with the baselines under a leakage-audited protocol and ablate window length and pooling. In addition to detection metrics, we will report computational cost, calibration, and per-class low-FPR performance. Using onset/offset annotations for temporal localization remains a separate extension.
+
+\section{Timeline and Division of Labor}
+% Rubric: 1 point. State who does each task and when it will be completed.
+Feng Lin maintains the data pipeline and model training, while Yixin Huang maintains evaluation scripts, descriptive and statistical analysis, and report integration. Before the final report, we will freeze the evaluation protocol, complete the planned ablations, audit seeds and citations, and update the tables and figures with the resulting experiments.
+
+% Title: 1 point. References and citations: 1 point.
+% Add verified BibLaTeX entries to references.bib, cite them in the text,
+% and retain the alphabetic style configured above.
+\clearpage
+\printbibliography
+
+\end{document}

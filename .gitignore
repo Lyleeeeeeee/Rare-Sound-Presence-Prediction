@@ -1,0 +1,13 @@
+.DS_Store
+report_artifacts/*.aux
+report_artifacts/*.bbl
+report_artifacts/*.bcf
+report_artifacts/*.blg
+report_artifacts/*.fdb_latexmk
+report_artifacts/*.fls
+report_artifacts/*.log
+report_artifacts/*.out
+report_artifacts/*.run.xml
+report_artifacts/*.bcf-SAVE-ERROR
+report_artifacts/write-test
+report_artifacts/*.pdf
