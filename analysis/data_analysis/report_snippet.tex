@@ -1,0 +1,27 @@
+% Suggested insertion within the existing Methods/Data section.
+% Retain the official dataset citation already used in the report.
+\paragraph{Descriptive data analysis.}
+The recording labels are approximately balanced: glass breaking and gunshot
+each have 250 positive examples among 500 recordings in both TRAIN and VAL;
+baby crying has 243/491 and 247/496, respectively.
+The events are nevertheless brief relative to the 30-second input.
+Among positive TRAIN recordings, the median annotated durations are
+1.31\,s for glass breaking, 1.32\,s for gunshot, and 2.42\,s for baby crying
+(Figure~\ref{fig:data-overview}). Target events occupy only 2.40\%, 2.43\%,
+and 4.04\% of total TRAIN recording time, respectively, including negative
+recordings in the denominator. This motivates studying how short local evidence
+is combined into a recording-level prediction. The provided EBR conditions are
+$-6$, $0$, and $+6$\,dB. Timing metadata is used only for this descriptive analysis;
+the main models receive presence labels without onset/offset supervision.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/data_overview.pdf}
+  \caption{Target-duration distributions among positive TRAIN and VAL
+  mixtures, pooled within each class. Violin width shows estimated
+  within-class density; white dots mark medians. The upper axis expresses
+  duration as a fraction of a 30-second recording. Each mixture contributes
+  one duration. TEST data are excluded, and timing metadata is descriptive
+  only, not training supervision.}
+  \label{fig:data-overview}
+\end{figure}

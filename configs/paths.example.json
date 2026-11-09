@@ -1,0 +1,5 @@
+{
+  "archive_dir": "external/official_archives",
+  "clap_model_dir": "external/clap",
+  "run_dir": "runs/official30"
+}
