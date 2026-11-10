@@ -21,7 +21,7 @@ class ReportTests(unittest.TestCase):
 
     def test_macro_sd_is_computed_after_averaging_classes_per_seed(self):
         rows = summarize(self.fixture())
-        self.assertEqual(len(rows), 28)
+        self.assertEqual(len(rows), 36)
         macro = next(r for r in rows if r['model'] == 'clap_15x4_mlp_max' and r['task'] == 'macro')
         self.assertAlmostEqual(macro['accuracy'], .7)
         self.assertAlmostEqual(macro['accuracy_sd'], 0.)
