@@ -32,7 +32,7 @@ MODEL_SPECS = {
 # the fixed report or TEST protocol.
 EXPERIMENTAL_MODEL_SPECS = {
     'lim_1dcrnn_2017': ModelSpec('Lim 1D-CRNN (presence adaptation)', 'logmel', 'lim_1dcrnn'),
-    'phan_aednet_2017': ModelSpec('Phan AED-Net (presence adaptation)', 'logmel', 'phan_aednet'),
+    'phan_aednet_2017': ModelSpec('Phan AED-Net-time (temporal-attention adaptation)', 'logmel', 'phan_aednet'),
     'phan_inspired_2017': ModelSpec('Phan-inspired CNN (clip-presence adaptation)', 'logmel', 'phan_inspired'),
     'dcase_cnn_clap_gate': ModelSpec('DCASE CNN + CLAP gated fusion', 'fusion', 'fusion'),
 }
