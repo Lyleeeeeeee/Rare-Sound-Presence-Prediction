@@ -8,8 +8,8 @@ We predict glass breaking, gunshot and baby crying as three independent binary t
 
 | What you want to read | Location |
 |---|---|
-| The exact seven models and their input choices | [`models/__init__.py`](src/rare_sound/models/__init__.py) |
-| Traditional MLP and CNN definitions | [`models/baselines.py`](src/rare_sound/models/baselines.py) |
+| The exact nine models and their input choices | [`models/__init__.py`](src/rare_sound/models/__init__.py) |
+| Log-mel baseline definitions (MLP, CNN, Lim CRNN, Phan AED-Net) | [`models/baselines.py`](src/rare_sound/models/baselines.py) |
 | CLAP linear/MLP heads and window self-attention | [`models/clap.py`](src/rare_sound/models/clap.py) |
 | CLAP encoder and LoRA adapters | [`models/lora.py`](src/rare_sound/models/lora.py) |
 | Training loss, optimizer and VAL selection | [`train.py`](src/rare_sound/train.py) |
@@ -21,19 +21,21 @@ We predict glass breaking, gunshot and baby crying as three independent binary t
 | Results and exact saved probabilities | [`results/`](results/README.md) |
 | Training settings | [`configs/official30.json`](configs/official30.json) |
 
-## Seven retained models
+## Nine retained models
 
 | Model ID | Input | Classifier and final aggregation | Trainable parameters |
 |---|---|---|---:|
 | `mlp_2017` | Whole-recording 40-bin log-mel | Five-frame context, two 50-unit hidden layers, max frame score | 12,651 |
 | `cnn_2017` | Whole-recording 40-bin log-mel | Three convolution blocks, frame classifier, max frame score | 482,785 |
+| `lim_1d_crnn` | Whole-recording 40-bin log-mel | Spectral 1-D convolution, two-layer backward LSTM, max frame score | 1,518,209 |
+| `phan_aed_net` | Whole-recording 40-bin log-mel | Time-frequency convolution, temporal convolutions, attention pooling | 915,906 |
 | `clap_3x10_linear_max` | 3 consecutive 10s CLAP embeddings | One linear layer, max chunk score | 513 |
 | `clap_15x4_linear_max` | 15 overlapping 4s CLAP embeddings | One linear layer, max window score | 513 |
 | `clap_15x4_mlp_max` | Same fine windows | Two-layer MLP, max window score | 65,793 |
 | `clap_15x4_self_attention_max` | Same fine windows | Self-attention between the MLP layers, max window score | 132,097 |
 | `clap_15x4_lora_max` | Same fine windows | Same MLP/max head; encoder query/value LoRA | 78,081 |
 
-The first two are modern **presence-only adaptations** of 2017 architectures, not reproductions of the original timing-supervised leaderboard systems. CLAP uses external pretraining.
+The first four are **presence-only adaptations** of 2017 architectures. Lim and Phan are adapted from the cited submission designs, but are not reproductions of the original timing-supervised leaderboard systems. CLAP uses external pretraining.
 
 A linear head is `512 -> 1`. The MLP is `512 -> 128 -> ReLU -> 1`. The context model is `512 -> 128 -> ReLU -> residual self-attention -> 1 -> max`; it keeps all 15 windows until max. LoRA and self-attention are separate alternatives built on the same MLP/max reference. All scores pass through sigmoid after max.
 
@@ -69,7 +71,7 @@ No audio, checkpoint or retraining is needed to regenerate the included table:
 python run.py report --snapshot
 ```
 
-This writes tables under `runs/official30/reports/`. See [`results/summary.md`](results/summary.md) for the retained seven-model benchmark, three paired seeds, per-class metrics and actual TEST FPR at VAL-selected thresholds. See [`results/README.md`](results/README.md) for provenance and limitations.
+This writes tables under `runs/official30/reports/`. See [`results/summary.md`](results/summary.md) for the retained nine-model benchmark, three paired seeds, per-class metrics and actual TEST FPR at VAL-selected thresholds. See [`results/README.md`](results/README.md) for provenance and limitations.
 
 ## Run training and evaluation
 
@@ -95,9 +97,9 @@ python run.py --run-dir runs/main --device mps evaluate
 python run.py --run-dir runs/main report
 ```
 
-`train` defaults to all 7 models x 3 tasks x 3 seeds. For one TRAIN/VAL fit, add `--task glassbreak --model clap_3x10_linear_max --seed 0`. Complete fits are reused; interrupted fits restart from their initial seed. TEST requires every configured fit and a frozen TRAIN/VAL artifact ledger.
+`train` defaults to all 9 models x 3 tasks x 3 seeds. For one TRAIN/VAL fit, add `--task glassbreak --model lim_1d_crnn --seed 0`. Complete fits are reused; interrupted fits restart from their initial seed. TEST requires every configured fit and a frozen TRAIN/VAL artifact ledger.
 
-`--prefix` stores the frozen input to CLAP's final audio block for exact LoRA reuse. It adds about 12.3 GiB across the full dataset. These 64 tokens per window are packed time-frequency tokens. Frozen-head experiments do not need this prefix cache; omit `--prefix` when preparing only their TRAIN/VAL features. The full seven-model workflow requires it for LoRA.
+`--prefix` stores the frozen input to CLAP's final audio block for exact LoRA reuse. It adds about 12.3 GiB across the full dataset. These 64 tokens per window are packed time-frequency tokens. Frozen-head experiments do not need this prefix cache; omit `--prefix` when preparing only their TRAIN/VAL features. The full nine-model workflow requires it for LoRA.
 
 ## Shared protocol and limits
 

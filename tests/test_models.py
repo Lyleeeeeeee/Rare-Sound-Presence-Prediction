@@ -1,4 +1,4 @@
-"""Protect the seven selected architectures during repository cleanup."""
+"""Protect the nine selected architectures during repository cleanup."""
 import unittest
 
 import torch
@@ -7,16 +7,17 @@ from rare_sound.models import MODEL_SPECS, build_classifier
 
 
 class ModelTests(unittest.TestCase):
-    def test_registry_contains_exactly_the_seven_report_models(self):
+    def test_registry_contains_the_nine_report_models(self):
         self.assertEqual(list(MODEL_SPECS), [
-            'mlp_2017', 'cnn_2017', 'clap_3x10_linear_max',
+            'mlp_2017', 'cnn_2017', 'lim_1d_crnn', 'phan_aed_net',
+            'clap_3x10_linear_max',
             'clap_15x4_linear_max', 'clap_15x4_mlp_max',
             'clap_15x4_self_attention_max', 'clap_15x4_lora_max',
         ])
 
     def test_classifiers_have_the_recorded_parameter_counts_and_one_clip_logit(self):
         torch.set_num_threads(2)
-        counts = [12651, 482785, 513, 513, 65793, 132097, 65793]
+        counts = [12651, 482785, 1518209, 915906, 513, 513, 65793, 132097, 65793]
         for (name, spec), count in zip(MODEL_SPECS.items(), counts):
             with self.subTest(model=name):
                 model = build_classifier(name, 0).eval()

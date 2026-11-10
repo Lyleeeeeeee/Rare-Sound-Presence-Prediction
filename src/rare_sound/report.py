@@ -1,4 +1,4 @@
-"""Summarize exactly the seven report models from saved presence predictions."""
+"""Summarize exactly the nine report models from saved presence predictions."""
 
 import argparse
 import csv
@@ -44,7 +44,7 @@ def summarize(task_results):
         actual = [(r["model"], r["seed"]) for r in task_results[task]["results"]]
         expected = [(name, seed) for name in METHODS for seed in [0, 1, 2]]
         if len(actual) != len(expected) or set(actual) != set(expected):
-            raise ValueError(f"Expected exactly seven models and seeds0/1/2: {task}")
+            raise ValueError(f"Expected exactly nine models and seeds0/1/2: {task}")
     for method in METHODS:
         by_task = {}
         for task in TASKS:

@@ -1,4 +1,4 @@
-"""The seven report models; this registry is the only supported method list."""
+"""The nine report models; this registry is the only supported method list."""
 from dataclasses import dataclass
 
 
@@ -15,6 +15,8 @@ class ModelSpec:
 MODEL_SPECS = {
     'mlp_2017': ModelSpec('2017-style MLP (presence adaptation)', 'logmel', 'mlp'),
     'cnn_2017': ModelSpec('2017-style CNN (presence adaptation)', 'logmel', 'cnn'),
+    'lim_1d_crnn': ModelSpec('Lim 1D-CRNN (clip-presence adaptation)', 'logmel', 'lim_crnn'),
+    'phan_aed_net': ModelSpec('Phan AED-Net (clip-presence adaptation)', 'logmel', 'phan_aed'),
     'clap_3x10_linear_max': ModelSpec('CLAP + linear + max, 3 x 10s', 'clap3', 'linear', 3),
     'clap_15x4_linear_max': ModelSpec('CLAP + linear + max, 15 x 4s', 'clap15', 'linear', 15),
     'clap_15x4_mlp_max': ModelSpec('CLAP + MLP + max, 15 x 4s', 'clap15', 'mlp', 15),
@@ -28,7 +30,7 @@ MODEL_SPECS = {
 def build_classifier(name, seed):
     """Build the classifier with the initialization used by the recorded runs."""
     import torch
-    from .baselines import MLP, CNN
+    from .baselines import CNN, LimCRNN, MLP, PhanAEDNet
     from .clap import WindowClassifier
 
     if name not in MODEL_SPECS:
@@ -39,4 +41,8 @@ def build_classifier(name, seed):
         return MLP()
     if name == 'cnn_2017':
         return CNN()
+    if name == 'lim_1d_crnn':
+        return LimCRNN()
+    if name == 'phan_aed_net':
+        return PhanAEDNet()
     return WindowClassifier(spec.head, spec.self_attention, seed)
