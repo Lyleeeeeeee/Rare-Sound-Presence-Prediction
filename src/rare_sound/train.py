@@ -66,8 +66,9 @@ class ModelRunner:
 
     def __init__(self, name, seed):
         self.spec = MODEL_SPECS[name]
-        self.device = CFG['device'] if name == 'cnn_2017' else 'cpu'
-        self.microbatch = CFG['cnn_microbatch_clips'] if name == 'cnn_2017' else (
+        self.device = CFG['device'] if name in ('cnn_2017', 'lim_1d_crnn', 'phan_aed_net', 'phan_dnn') else 'cpu'
+        self.microbatch = CFG['cnn_microbatch_clips'] if name in (
+            'cnn_2017', 'lim_1d_crnn', 'phan_aed_net', 'phan_dnn') else (
             CFG['mlp_microbatch_clips'] if name == 'mlp_2017' else CFG['clap_microbatch_clips'])
         self.head = build_classifier(name, seed).to(self.device)
         self.tail = None
@@ -126,7 +127,7 @@ def fit_one(task, name, seed):
     val = split_indices(rows, ['val'], training=True)
     labels = np.array([r['label'] for r in rows])
     inputs = Inputs(task, MODEL_SPECS[name], 'trainval')
-    torch.set_num_threads(2 if name == 'cnn_2017' else 4)
+    torch.set_num_threads(2 if name in ('cnn_2017', 'lim_1d_crnn', 'phan_aed_net', 'phan_dnn') else 4)
     runner = ModelRunner(name, seed)
     if runner.tail:
         frozen, frozen_ids = load_features(task, 'clap15', 'trainval')

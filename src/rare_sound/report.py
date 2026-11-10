@@ -1,15 +1,15 @@
-"""Summarize exactly the seven report models from saved presence predictions."""
+"""Summarize configured models from saved clip-presence predictions."""
 
 import argparse
 import csv
 import json
 import numpy as np
 
-from .runtime import PATHS
+from .runtime import CFG, PATHS
 
 from .models import MODEL_SPECS
 
-METHODS = {name: spec.label for name, spec in MODEL_SPECS.items()}
+METHODS = {name: MODEL_SPECS[name].label for name in CFG['models']}
 TASKS = ["glassbreak", "gunshot", "babycry"]
 METRICS = [
     "accuracy",
@@ -44,7 +44,7 @@ def summarize(task_results):
         actual = [(r["model"], r["seed"]) for r in task_results[task]["results"]]
         expected = [(name, seed) for name in METHODS for seed in [0, 1, 2]]
         if len(actual) != len(expected) or set(actual) != set(expected):
-            raise ValueError(f"Expected exactly seven models and seeds0/1/2: {task}")
+            raise ValueError(f"Expected configured models and seeds0/1/2: {task}")
     for method in METHODS:
         by_task = {}
         for task in TASKS:
