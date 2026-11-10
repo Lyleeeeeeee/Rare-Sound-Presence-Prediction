@@ -1,0 +1,107 @@
+{
+  "device": "mps",
+  "system": "macOS-14.6.1-arm64-arm-64bit",
+  "pytorch": "2.14.1",
+  "microbatch_clips": 4,
+  "effective_batch_clips": 32,
+  "train_with_validation_seconds": 360.7804467499809,
+  "fits": [
+    {
+      "task": "glassbreak",
+      "seed": 0,
+      "fit_with_validation_seconds": 39.80833150001126,
+      "cached_feature_inference_seconds": 0.4001790830079699,
+      "test_recordings": 500,
+      "cached_feature_ms_per_recording": 0.8003581660159398,
+      "mps_allocated_sample_bytes": 1465600,
+      "mps_driver_sample_bytes": 77299712
+    },
+    {
+      "task": "glassbreak",
+      "seed": 1,
+      "fit_with_validation_seconds": 50.52150104199245,
+      "cached_feature_inference_seconds": 0.34251149999909103,
+      "test_recordings": 500,
+      "cached_feature_ms_per_recording": 0.6850229999981821,
+      "mps_allocated_sample_bytes": 1465600,
+      "mps_driver_sample_bytes": 77283328
+    },
+    {
+      "task": "glassbreak",
+      "seed": 2,
+      "fit_with_validation_seconds": 52.419277374996454,
+      "cached_feature_inference_seconds": 0.35056887498649303,
+      "test_recordings": 500,
+      "cached_feature_ms_per_recording": 0.7011377499729861,
+      "mps_allocated_sample_bytes": 1465600,
+      "mps_driver_sample_bytes": 77283328
+    },
+    {
+      "task": "gunshot",
+      "seed": 0,
+      "fit_with_validation_seconds": 48.80188995799108,
+      "cached_feature_inference_seconds": 0.33806291699875146,
+      "test_recordings": 500,
+      "cached_feature_ms_per_recording": 0.6761258339975029,
+      "mps_allocated_sample_bytes": 1465600,
+      "mps_driver_sample_bytes": 77283328
+    },
+    {
+      "task": "gunshot",
+      "seed": 1,
+      "fit_with_validation_seconds": 35.43399941599637,
+      "cached_feature_inference_seconds": 0.4247657079977216,
+      "test_recordings": 500,
+      "cached_feature_ms_per_recording": 0.8495314159954432,
+      "mps_allocated_sample_bytes": 1465600,
+      "mps_driver_sample_bytes": 77283328
+    },
+    {
+      "task": "gunshot",
+      "seed": 2,
+      "fit_with_validation_seconds": 35.554293499997584,
+      "cached_feature_inference_seconds": 0.3896161669981666,
+      "test_recordings": 500,
+      "cached_feature_ms_per_recording": 0.7792323339963332,
+      "mps_allocated_sample_bytes": 1465600,
+      "mps_driver_sample_bytes": 77283328
+    },
+    {
+      "task": "babycry",
+      "seed": 0,
+      "fit_with_validation_seconds": 32.7060641249991,
+      "cached_feature_inference_seconds": 0.32816266699228436,
+      "test_recordings": 500,
+      "cached_feature_ms_per_recording": 0.6563253339845687,
+      "mps_allocated_sample_bytes": 1465600,
+      "mps_driver_sample_bytes": 77283328
+    },
+    {
+      "task": "babycry",
+      "seed": 1,
+      "fit_with_validation_seconds": 33.38615291699534,
+      "cached_feature_inference_seconds": 0.3457990000024438,
+      "test_recordings": 500,
+      "cached_feature_ms_per_recording": 0.6915980000048876,
+      "mps_allocated_sample_bytes": 1465600,
+      "mps_driver_sample_bytes": 77283328
+    },
+    {
+      "task": "babycry",
+      "seed": 2,
+      "fit_with_validation_seconds": 32.148936917001265,
+      "cached_feature_inference_seconds": 0.34916962501301896,
+      "test_recordings": 500,
+      "cached_feature_ms_per_recording": 0.6983392500260379,
+      "mps_allocated_sample_bytes": 1465600,
+      "mps_driver_sample_bytes": 77283328
+    }
+  ],
+  "notes": [
+    "Training time includes checkpoint validation, not cached-feature preparation.",
+    "Inference is one 500-recording replay per fit after one synthetic minibatch warm-up.",
+    "Inference excludes audio decoding, log-mel extraction, normalization/cache loading and model loading.",
+    "MPS allocations are samples, not peak memory; driver memory is reserved runtime memory.",
+    "Prior cached features were reused; copying is not an extraction benchmark."
+  ]
+}

@@ -2,8 +2,7 @@
 import copy
 import unittest
 
-from rare_sound.models import MODEL_SPECS
-from rare_sound.report import summarize
+from rare_sound.report import METHODS, summarize
 
 
 class ReportTests(unittest.TestCase):
@@ -11,7 +10,7 @@ class ReportTests(unittest.TestCase):
         data = {}
         for task, values in {'glassbreak': [.6, .8, .7], 'gunshot': [.8, .6, .7], 'babycry': [.7, .7, .7]}.items():
             records = []
-            for name in MODEL_SPECS:
+            for name in METHODS:
                 for seed, score in enumerate(values):
                     point = dict(accuracy=score, f1=score, recall=score, fpr=.01)
                     records.append(dict(model=name, seed=seed, metrics=dict(ap=score, auroc=score,
@@ -21,7 +20,7 @@ class ReportTests(unittest.TestCase):
 
     def test_macro_sd_is_computed_after_averaging_classes_per_seed(self):
         rows = summarize(self.fixture())
-        self.assertEqual(len(rows), 36)
+        self.assertEqual(len(rows), 4*len(METHODS))
         macro = next(r for r in rows if r['model'] == 'clap_15x4_mlp_max' and r['task'] == 'macro')
         self.assertAlmostEqual(macro['accuracy'], .7)
         self.assertAlmostEqual(macro['accuracy_sd'], 0.)

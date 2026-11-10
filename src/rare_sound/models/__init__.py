@@ -1,4 +1,4 @@
-"""The nine report models; this registry is the only supported method list."""
+"""Reference models and the opt-in Phan-DNN presence baseline."""
 from dataclasses import dataclass
 
 
@@ -24,6 +24,7 @@ MODEL_SPECS = {
         'CLAP + MLP + self-attention + max', 'clap15', 'mlp', 15, self_attention=True),
     'clap_15x4_lora_max': ModelSpec(
         'LoRA-CLAP + MLP + max', 'clap15', 'mlp', 15, lora=True),
+    'phan_dnn': ModelSpec('Phan-DNN (presence adaptation)', 'logmel', 'phan_dnn'),
 }
 
 
@@ -32,6 +33,7 @@ def build_classifier(name, seed):
     import torch
     from .baselines import CNN, LimCRNN, MLP, PhanAEDNet
     from .clap import WindowClassifier
+    from .phan import PhanDNN
 
     if name not in MODEL_SPECS:
         raise ValueError(f'Unknown report model: {name}')
@@ -45,4 +47,6 @@ def build_classifier(name, seed):
         return LimCRNN()
     if name == 'phan_aed_net':
         return PhanAEDNet()
+    if name == 'phan_dnn':
+        return PhanDNN()
     return WindowClassifier(spec.head, spec.self_attention, seed)

@@ -8,8 +8,9 @@ We predict glass breaking, gunshot and baby crying as three independent binary t
 
 | What you want to read | Location |
 |---|---|
-| The exact nine models and their input choices | [`models/__init__.py`](src/rare_sound/models/__init__.py) |
+| The default nine models and optional Phan-DNN | [`models/__init__.py`](src/rare_sound/models/__init__.py) |
 | Log-mel baseline definitions (MLP, CNN, Lim CRNN, Phan AED-Net) | [`models/baselines.py`](src/rare_sound/models/baselines.py) |
+| Phan-DNN presence adaptation | [`models/phan.py`](src/rare_sound/models/phan.py) |
 | CLAP linear/MLP heads and window self-attention | [`models/clap.py`](src/rare_sound/models/clap.py) |
 | CLAP encoder and LoRA adapters | [`models/lora.py`](src/rare_sound/models/lora.py) |
 | Training loss, optimizer and VAL selection | [`train.py`](src/rare_sound/train.py) |
@@ -115,3 +116,26 @@ python run.py --run-dir runs/main report
 - [DCASE 2017 Task 2](https://dcase.community/challenge2017/task-rare-sound-event-detection) and [original baseline source](https://github.com/TUT-ARG/DCASE2017-baseline-system).
 - Wu et al., [Large-scale Contrastive Language-Audio Pretraining with Feature Fusion and Keyword-to-Caption Augmentation](https://arxiv.org/abs/2211.06687), 2022.
 - Hu et al., [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685), 2021.
+
+## Optional Phan-DNN baseline
+
+`phan_dnn` is an additional, isolated experiment; the default configuration is unchanged. It uses the hidden widths in Table 1 of the [Phan 2017 technical report](https://dcase.community/documents/challenge2017/technical_reports/DCASE2017_Phan_174.pdf): `200 -> 512 -> 256 -> 512 -> 1`, with ReLU and dropout 0.5 after each hidden layer. Five adjacent 40-bin log-mel frames form each input; replicated edge frames preserve the complete recording. Maximum frame logit gives one recording logit. There are **366,337 trainable parameters**.
+
+This is a **presence-only adaptation**, using the shared log-mel frontend and unweighted clip BCE. The paper's log-Gammatone features, timing supervision, boundary regression and two-stage inference are not reproduced. The older `phan_aed_net` is a different implementation; its score is not a Phan-DNN result, and the separate CNN variant requires its own rerun.
+
+Use a separate run directory and the dedicated configuration:
+
+```bash
+export RARE_SOUND_EXPERIMENT_CONFIG="$PWD/configs/phan_dnn.json"
+python run.py --run-dir runs/phan_dnn --device mps cache --task glassbreak --features logmel --split trainval
+# Repeat cache preparation for gunshot and babycry.
+python run.py --run-dir runs/phan_dnn --device mps train
+python run.py --run-dir runs/phan_dnn --device mps freeze
+# Prepare logmel TEST caches for all three tasks only after freeze.
+python run.py --run-dir runs/phan_dnn --device mps evaluate
+python run.py --run-dir runs/phan_dnn report
+```
+
+The dedicated configuration retains the shared splits, seeds 0/1/2, 360 updates, effective batch 32, AdamW and VAL-only checkpoint/threshold selection. No timing labels enter training. Every configured fit must finish before TEST evaluation. `report` summarizes only the models enabled by the selected configuration.
+
+The completed three-seed DNN experiment, baseline comparison, saved probabilities and resource measurements are in [`results/phan_dnn/`](results/phan_dnn/README.md). These files do not replace any earlier result snapshot.

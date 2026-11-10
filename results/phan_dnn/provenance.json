@@ -1,0 +1,31 @@
+{
+  "experiment": "official30_phan_dnn",
+  "date": "2026-11-10",
+  "source_base_commit": "e5390256bf52800649b1d769c980319b45a54d4b",
+  "existing_comparison_snapshot_commit": "e5390256bf52800649b1d769c980319b45a54d4b",
+  "protocol_sha256": "4202225f9e90a4209f322fe9bc413b83e8ef44a4924ae5b8ecbea77776dd8a46",
+  "manifest_sha256": "cb515c7f11fd03b465b03e0c6d5536900393bf2c8bf0c1c59e2c4cd818540d47",
+  "frozen_ledger_sha256": "1b558960f8fa096be22d304f226237473c5ea19c2fe80430d1fa5eef36b65826",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "checkpoint_selection": "highest VAL AP, earliest tie",
+  "frontend": "shared 40-bin log-mel, full 30 seconds",
+  "feature_hashes": {
+    "glassbreak": {
+      "trainval": "d3f805a93502153ab8060df00140cb16b8794d6f8a045fd957d6b0d4d05f8fba",
+      "test": "238e0c08fbc49e3afb64f4aa240361f30b51e75f72e69139ce17725aca3b6d05"
+    },
+    "gunshot": {
+      "trainval": "eb6dda3bde2e11ad50ff60b4662cb4c2b5c2bb3ce4e80c623116adaa8ee665c4",
+      "test": "28f00d5edbd716a5fac8c79cba075d112e7cae5733501da639cd4c3116173aec"
+    },
+    "babycry": {
+      "trainval": "d0e5cf2cf56c752d63f39d7b3b1a185a12ac43e122d1bdb728ee5c14ea9b8020",
+      "test": "4a4d93837a9526a4cd953718731515cfe3316715904f9b2abd266a4fc73a2b64"
+    }
+  },
+  "note": "No external pretraining is used by Phan-DNN. The shared protocol fingerprints CLAP weights only because they are present in the existing asset directory."
+}

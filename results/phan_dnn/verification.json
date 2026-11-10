@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "fits": [
+    {
+      "task": "glassbreak",
+      "seed": 0,
+      "updates": 360,
+      "best_step": 312,
+      "head_parameters": 366337,
+      "replay_max_absolute_difference": 0.0,
+      "batch_order_sha256": "23965a726fc05a41cc8b4d90be02a2620ab1a13a4da4ede125bfed2da0301b0f",
+      "validation_thresholds_recomputed": true,
+      "test_metrics_recomputed": true,
+      "test_ids_match_existing_benchmark": true
+    },
+    {
+      "task": "glassbreak",
+      "seed": 1,
+      "updates": 360,
+      "best_step": 360,
+      "head_parameters": 366337,
+      "replay_max_absolute_difference": 0.0,
+      "batch_order_sha256": "2faf77337203f17c9432232a64f87129a61bb6b22a7c6a68f19dafa5c753e777",
+      "validation_thresholds_recomputed": true,
+      "test_metrics_recomputed": true,
+      "test_ids_match_existing_benchmark": true
+    },
+    {
+      "task": "glassbreak",
+      "seed": 2,
+      "updates": 360,
+      "best_step": 288,
+      "head_parameters": 366337,
+      "replay_max_absolute_difference": 0.0,
+      "batch_order_sha256": "562b83e2aa92ab47e555c30180fd3a1018aa9550277103226920db7ae3321406",
+      "validation_thresholds_recomputed": true,
+      "test_metrics_recomputed": true,
+      "test_ids_match_existing_benchmark": true
+    },
+    {
+      "task": "gunshot",
+      "seed": 0,
+      "updates": 360,
+      "best_step": 360,
+      "head_parameters": 366337,
+      "replay_max_absolute_difference": 0.0,
+      "batch_order_sha256": "23965a726fc05a41cc8b4d90be02a2620ab1a13a4da4ede125bfed2da0301b0f",
+      "validation_thresholds_recomputed": true,
+      "test_metrics_recomputed": true,
+      "test_ids_match_existing_benchmark": true
+    },
+    {
+      "task": "gunshot",
+      "seed": 1,
+      "updates": 360,
+      "best_step": 168,
+      "head_parameters": 366337,
+      "replay_max_absolute_difference": 0.0,
+      "batch_order_sha256": "2faf77337203f17c9432232a64f87129a61bb6b22a7c6a68f19dafa5c753e777",
+      "validation_thresholds_recomputed": true,
+      "test_metrics_recomputed": true,
+      "test_ids_match_existing_benchmark": true
+    },
+    {
+      "task": "gunshot",
+      "seed": 2,
+      "updates": 360,
+      "best_step": 312,
+      "head_parameters": 366337,
+      "replay_max_absolute_difference": 0.0,
+      "batch_order_sha256": "562b83e2aa92ab47e555c30180fd3a1018aa9550277103226920db7ae3321406",
+      "validation_thresholds_recomputed": true,
+      "test_metrics_recomputed": true,
+      "test_ids_match_existing_benchmark": true
+    },
+    {
+      "task": "babycry",
+      "seed": 0,
+      "updates": 360,
+      "best_step": 288,
+      "head_parameters": 366337,
+      "replay_max_absolute_difference": 0.0,
+      "batch_order_sha256": "0b688237fc4a0b40467577d12df43bad12d3b6e893430c10aa02306cc1ac680e",
+      "validation_thresholds_recomputed": true,
+      "test_metrics_recomputed": true,
+      "test_ids_match_existing_benchmark": true
+    },
+    {
+      "task": "babycry",
+      "seed": 1,
+      "updates": 360,
+      "best_step": 360,
+      "head_parameters": 366337,
+      "replay_max_absolute_difference": 0.0,
+      "batch_order_sha256": "b2e99cff14a9581e2a5dd136d41b2d487104d351b3be0dfd9120b9e5e40933c3",
+      "validation_thresholds_recomputed": true,
+      "test_metrics_recomputed": true,
+      "test_ids_match_existing_benchmark": true
+    },
+    {
+      "task": "babycry",
+      "seed": 2,
+      "updates": 360,
+      "best_step": 144,
+      "head_parameters": 366337,
+      "replay_max_absolute_difference": 0.0,
+      "batch_order_sha256": "2b5a423cac801c5e0576edb31821ba2c284ac8dec823d8114ef90a758df4ba04",
+      "validation_thresholds_recomputed": true,
+      "test_metrics_recomputed": true,
+      "test_ids_match_existing_benchmark": true
+    }
+  ],
+  "all_nine_fits_frozen_before_test": true,
+  "learning_fields": [
+    "file",
+    "task",
+    "split",
+    "label",
+    "archive",
+    "member"
+  ],
+  "repository_tests_passed": 31,
+  "rebased_publication_tests_passed": 31,
+  "raw_audio_frontend_replay": [
+    {
+      "task": "glassbreak",
+      "file": "mixture_devtrain_glassbreak_000_d89a6bc22fba3b6efcb7b618ebed92cd.wav",
+      "max_absolute_difference": 0.0
+    },
+    {
+      "task": "gunshot",
+      "file": "mixture_devtrain_gunshot_002_590314a2effaf3df7b5805de44f34b05.wav",
+      "max_absolute_difference": 0.0
+    },
+    {
+      "task": "babycry",
+      "file": "mixture_devtrain_babycry_000_07a75692b15446e9fbf6cc3afaf96097.wav",
+      "max_absolute_difference": 0.0
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from .paths import PROJECT_ROOT, load_paths, missing_assets
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='Seven-model official30 presence study')
+    parser = argparse.ArgumentParser(description='Official30 presence prediction study')
     parser.add_argument('--paths', help='External asset-path JSON')
     parser.add_argument('--run-dir', help='Isolated output directory')
     parser.add_argument('--device', choices=['cpu', 'mps', 'cuda'])
