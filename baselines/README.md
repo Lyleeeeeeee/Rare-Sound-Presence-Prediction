@@ -8,13 +8,13 @@ presence-detection baselines on the official DCASE 2017 Task 2 mixtures.
 - **Log-mel MLP:** five-frame context, two 50-unit ReLU/dropout layers.
 - **Log-mel CNN:** three 96-channel convolutional blocks with frequency-only pooling.
 - **Lim 1D-CRNN adaptation:** spectral 1D convolution followed by a two-layer backward LSTM.
-- **Phan AED-Net adaptation:** time-frequency convolution, temporal convolutions, and attention pooling.
+- **Phan AED-Net adaptation:** the paper's `conv1-conv2-pool2-conv3-conv4-pool4-fc1-fc2` CNN topology with static/delta/acceleration channels.
 
 All four models use the shared 40-band Slaney log-mel frontend, clip-presence labels,
-clip-level binary cross-entropy, and max or attention-based temporal aggregation as
-described in `results/summary.md`. Lim and Phan are adaptations of the cited event
-detection architectures, not exact replications of their original frame-supervised
-setups.
+clip-level binary cross-entropy and clip aggregation as described in `results/summary.md`.
+Phan retains the paper's CNN blocks and three-channel frame image, but uses the
+repository's 40-bin log-mel input and clip BCE instead of 64-bin Gammatone features
+and the original frame-level weighted/multi-task objectives.
 
 ## Artifacts
 

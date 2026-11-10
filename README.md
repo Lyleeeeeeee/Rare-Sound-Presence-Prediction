@@ -28,14 +28,14 @@ We predict glass breaking, gunshot and baby crying as three independent binary t
 | `mlp_2017` | Whole-recording 40-bin log-mel | Five-frame context, two 50-unit hidden layers, max frame score | 12,651 |
 | `cnn_2017` | Whole-recording 40-bin log-mel | Three convolution blocks, frame classifier, max frame score | 482,785 |
 | `lim_1d_crnn` | Whole-recording 40-bin log-mel | Spectral 1-D convolution, two-layer backward LSTM, max frame score | 1,518,209 |
-| `phan_aed_net` | Whole-recording 40-bin log-mel | Time-frequency convolution, temporal convolutions, attention pooling | 915,906 |
+| `phan_aed_net` | Whole-recording 40-bin log-mel | Phan CNN blocks with static/delta/acceleration channels, window max | pending rerun |
 | `clap_3x10_linear_max` | 3 consecutive 10s CLAP embeddings | One linear layer, max chunk score | 513 |
 | `clap_15x4_linear_max` | 15 overlapping 4s CLAP embeddings | One linear layer, max window score | 513 |
 | `clap_15x4_mlp_max` | Same fine windows | Two-layer MLP, max window score | 65,793 |
 | `clap_15x4_self_attention_max` | Same fine windows | Self-attention between the MLP layers, max window score | 132,097 |
 | `clap_15x4_lora_max` | Same fine windows | Same MLP/max head; encoder query/value LoRA | 78,081 |
 
-The first four are **presence-only adaptations** of 2017 architectures. Lim and Phan are adapted from the cited submission designs, but are not reproductions of the original timing-supervised leaderboard systems. CLAP uses external pretraining.
+The first four are **presence-only adaptations** of 2017 architectures. Lim and Phan follow the cited block designs, but use the repository's log-mel input and clip-level supervision rather than the original timing-supervised pipeline. CLAP uses external pretraining.
 
 A linear head is `512 -> 1`. The MLP is `512 -> 128 -> ReLU -> 1`. The context model is `512 -> 128 -> ReLU -> residual self-attention -> 1 -> max`; it keeps all 15 windows until max. LoRA and self-attention are separate alternatives built on the same MLP/max reference. All scores pass through sigmoid after max.
 
