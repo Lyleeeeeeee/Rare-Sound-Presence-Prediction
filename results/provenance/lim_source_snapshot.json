@@ -1,0 +1,14 @@
+[
+  {
+    "file": "src/rare_sound/models/__init__.py",
+    "extra_trailing_newline_only": true
+  },
+  {
+    "file": "src/rare_sound/models/baselines.py",
+    "extra_trailing_newline_only": true
+  },
+  {
+    "file": "src/rare_sound/models/phan_inspired.py",
+    "extra_trailing_newline_only": true
+  }
+]

@@ -9,16 +9,15 @@ from rare_sound.models import MODEL_SPECS, build_classifier
 class ModelTests(unittest.TestCase):
     def test_registry_contains_the_reference_and_optional_models(self):
         self.assertEqual(list(MODEL_SPECS), [
-            'mlp_2017', 'cnn_2017', 'lim_1d_crnn', 'phan_aed_net',
+            'mlp_2017', 'cnn_2017', 'lim_1d_crnn', 'phan_dnn',
             'clap_3x10_linear_max',
             'clap_15x4_linear_max', 'clap_15x4_mlp_max',
             'clap_15x4_self_attention_max', 'clap_15x4_lora_max',
-            'phan_dnn',
         ])
 
     def test_classifiers_have_the_recorded_parameter_counts_and_one_clip_logit(self):
         torch.set_num_threads(2)
-        counts = [12651, 482785, None, None, 513, 513, 65793, 132097, 65793, 366337]
+        counts = [12651, 482785, 1518209, 366337, 513, 513, 65793, 132097, 65793]
         for (name, spec), count in zip(MODEL_SPECS.items(), counts):
             with self.subTest(model=name):
                 model = build_classifier(name, 0).eval()

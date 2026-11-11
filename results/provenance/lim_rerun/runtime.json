@@ -1,0 +1,70 @@
+{
+  "device": "mps",
+  "fits": [
+    {
+      "task": "glassbreak",
+      "seed": 0,
+      "fit_with_validation_seconds": 688.6905385830032,
+      "cached_feature_inference_seconds": 8.50702991700382,
+      "test_recordings": 500
+    },
+    {
+      "task": "glassbreak",
+      "seed": 1,
+      "fit_with_validation_seconds": 616.9470302080008,
+      "cached_feature_inference_seconds": 8.335156917004497,
+      "test_recordings": 500
+    },
+    {
+      "task": "glassbreak",
+      "seed": 2,
+      "fit_with_validation_seconds": 718.2902267079917,
+      "cached_feature_inference_seconds": 8.400959457998397,
+      "test_recordings": 500
+    },
+    {
+      "task": "gunshot",
+      "seed": 0,
+      "fit_with_validation_seconds": 664.1974210000044,
+      "cached_feature_inference_seconds": 8.601430124996114,
+      "test_recordings": 500
+    },
+    {
+      "task": "gunshot",
+      "seed": 1,
+      "fit_with_validation_seconds": 647.7627892500022,
+      "cached_feature_inference_seconds": 8.508701667000423,
+      "test_recordings": 500
+    },
+    {
+      "task": "gunshot",
+      "seed": 2,
+      "fit_with_validation_seconds": 650.5541726670053,
+      "cached_feature_inference_seconds": 8.31750383299368,
+      "test_recordings": 500
+    },
+    {
+      "task": "babycry",
+      "seed": 0,
+      "fit_with_validation_seconds": 647.4338025409961,
+      "cached_feature_inference_seconds": 8.503217834004317,
+      "test_recordings": 500
+    },
+    {
+      "task": "babycry",
+      "seed": 1,
+      "fit_with_validation_seconds": 644.5101042500028,
+      "cached_feature_inference_seconds": 8.439771333010867,
+      "test_recordings": 500
+    },
+    {
+      "task": "babycry",
+      "seed": 2,
+      "fit_with_validation_seconds": 643.679999,
+      "cached_feature_inference_seconds": 8.345225833007134,
+      "test_recordings": 500
+    }
+  ],
+  "fit_with_validation_seconds": 5922.0660842070065,
+  "note": "Inference uses cached normalized features; decoding, frontend and model loading excluded."
+}

@@ -1,5 +1,5 @@
 {
-  "experiment": "official30_nine_models",
+  "experiment": "official30_presence",
   "tasks": [
     "glassbreak",
     "gunshot",
@@ -9,7 +9,7 @@
     "mlp_2017",
     "cnn_2017",
     "lim_1d_crnn",
-    "phan_aed_net",
+    "phan_dnn",
     "clap_3x10_linear_max",
     "clap_15x4_linear_max",
     "clap_15x4_mlp_max",

@@ -14,7 +14,7 @@ sys.path.insert(0, str(D.parent))
 class BenchmarkTests(unittest.TestCase):
 
     def implementation(self):
-        path = D / "benchmark.py"
+        path = D / "evaluation/metrics.py"
         self.assertTrue(path.exists(), "Official data/metric implementation is missing")
         spec = importlib.util.spec_from_file_location("official_benchmark", path)
         module = importlib.util.module_from_spec(spec)

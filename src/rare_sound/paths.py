@@ -68,4 +68,11 @@ def missing_assets(paths):
         "clap_preprocessor": paths.clap_model_dir / "preprocessor_config.json",
         "clap_weights": paths.clap_model_dir / "pytorch_model.bin",
     }
+    if paths.experiment_config.exists():
+        from .models import AVAILABLE_MODEL_SPECS
+        names = json.loads(paths.experiment_config.read_text()).get('models', [])
+        specs = [AVAILABLE_MODEL_SPECS.get(name) for name in names]
+        logmel_only = all(spec is not None and spec.features == 'logmel' for spec in specs)
+        if logmel_only:
+            expected = {name: path for name, path in expected.items() if not name.startswith('clap_')}
     return {name: str(path) for name, path in expected.items() if not path.exists()}

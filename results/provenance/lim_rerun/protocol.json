@@ -1,0 +1,61 @@
+{
+  "config": {
+    "experiment": "official30_lim_rerun",
+    "tasks": [
+      "glassbreak",
+      "gunshot",
+      "babycry"
+    ],
+    "models": [
+      "lim_1d_crnn"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "clip_seconds": 30,
+    "optimizer_updates": 360,
+    "validation_every_updates": 24,
+    "effective_batch_clips": 32,
+    "clap_microbatch_clips": 4,
+    "mlp_microbatch_clips": 32,
+    "cnn_microbatch_clips": 4,
+    "head_lr": 0.001,
+    "lora_lr": 0.0001,
+    "weight_decay": 0.0001,
+    "rank": 4,
+    "alpha": 4,
+    "device": "mps",
+    "checkpoint_selection": "highest VAL AP; earliest tie",
+    "threshold_selection": "highest VAL accuracy; highest threshold on ties",
+    "low_fpr_budgets": [
+      0.01,
+      0.05
+    ]
+  },
+  "sources": {
+    "src/rare_sound/benchmark.py": "2cc0af3862f93012ceaba0769a13b4a2d7240d89675286b56f0992ad69c1fea0",
+    "src/rare_sound/paths.py": "8d1b86ebfd8f405938d6fe56491f94cf766a84a4ed0e91ce9b43ef0fa6a05923",
+    "src/rare_sound/__init__.py": "b712fb5399d660412f3c0be4fa983a373cfa92071c4036410a901366e723db99",
+    "src/rare_sound/features.py": "e9bf7c8ab0222ee1d6f1522a16bae85688f7bc4190a182f04d6d58edab26ea02",
+    "src/rare_sound/runtime.py": "48680c393b69d7776ca644ac39a97a8efe575f02af54b5594d36d98de404b0e6",
+    "src/rare_sound/cli.py": "ec47590f1d1f31834072cda4f6ed4632d9f95bc5a50d88120ead8d8f94dfc11d",
+    "src/rare_sound/assets.py": "456c3946b30eb83c6482eea8ceb0ba383de158eb28681d6ac56da877ae825025",
+    "src/rare_sound/train.py": "df3d758cc572b5a9aef288770c9b8044588c4fcd7f94fd96daa0bf63f57e4b26",
+    "src/rare_sound/evaluate.py": "76d0eca1c398825c7afa4bd19af5d2ecd6269babf604c4c3fafa737d35120240",
+    "src/rare_sound/artifacts.py": "8cfc38ebc0e5f97a2121b3c821c5714ee6fef107789411d5547293a4fcaa95ea",
+    "src/rare_sound/report.py": "f290eb3d58873d5cddc02d46b107f65dff17432d001d4fdd6600dd508cae3272",
+    "src/rare_sound/data.py": "8be2cc798ef4bca6bd0dfb5387a8b14add901fe53d8f54c0255483baaa9df979",
+    "src/rare_sound/models/phan_inspired.py": "feaa8af34ec31a1538375a76701d6e2fdd6d1f0f78111ec98409763958fd7963",
+    "src/rare_sound/models/baselines.py": "87ed5219954848260db4f51c832cac9bffc61116aa20f5c30abcbf33e115ab86",
+    "src/rare_sound/models/clap.py": "085f5eecdba2b09af5ff525fa87a6a0e06a8bbe2aeadaa8b41d63570680dd782",
+    "src/rare_sound/models/__init__.py": "e0d943a7a4c5e33adb65b606a3e114115939a8bfee2f033066ebd21029e4203f",
+    "src/rare_sound/models/phan.py": "6d7c21543570799e813d4fd140ffb5f2b65bf2b7356df51879514214b59ec306",
+    "src/rare_sound/models/lora.py": "058fac1f575d1d312ba33db5cd905e8318ecf530943e2720afc59d0d4e5337ef",
+    "configs/lim_rerun.json": "c6cafee5bc473621f6fefcabe439d84d910f91ebf2e9d2f874f7e68b84959f9f",
+    "data/official30/manifest.json": "cb515c7f11fd03b465b03e0c6d5536900393bf2c8bf0c1c59e2c4cd818540d47"
+  },
+  "manifest_sha256": "cb515c7f11fd03b465b03e0c6d5536900393bf2c8bf0c1c59e2c4cd818540d47",
+  "clap_sha256": "1cd3c601bc4afe0fa87be3de4c13dd2cfadd249fac1e29acf74a9b296c3219bb"
+}

@@ -5,8 +5,8 @@ import unittest
 import numpy as np
 import soundfile as sf
 
-from rare_sound.data import decode_audio, learning_record, split_indices, view_audio
-from rare_sound.features import log_mel, train_normalizer
+from rare_sound.data.dataset import decode_audio, learning_record, split_indices, view_audio
+from rare_sound.data.features import log_mel, train_normalizer
 
 
 class DataTests(unittest.TestCase):

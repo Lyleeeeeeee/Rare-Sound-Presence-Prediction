@@ -1,0 +1,19 @@
+\begin{table}[!htbp]\centering\scriptsize
+\caption{TEST presence scores (percent; higher is better). All four are presence-only adaptations.}\label{tab:presence-results}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrr}\toprule
+Model & Glass & Gunshot & Baby cry & Macro Acc. & Macro F1 & Macro AP & Macro AUROC\\
+ & Acc. & Acc. & Acc. & (mean $\pm$ SD) & & & \\\midrule
+MLP & 92.80 & 83.60 & 83.13 & 86.51 $\pm$ 0.78 & 85.42 & 94.63 & 93.61\\
+CNN & 93.80 & 73.80 & 92.87 & 86.82 $\pm$ 4.28 & 86.88 & 92.47 & 92.66\\
+Lim 1D-CRNN & 92.33 & 88.27 & 85.80 & 88.80 $\pm$ 1.45 & 88.07 & 95.97 & 95.54\\
+Phan-DNN & 92.80 & 80.87 & 81.60 & 85.09 $\pm$ 0.23 & 83.37 & 94.34 & 93.36\\
+\bottomrule\end{tabular}}\end{table}
+\begin{table}[!htbp]\centering\scriptsize
+\caption{VAL1/VAL5 thresholds target at most 1\%/5\% VAL FPR. Entries show realized TEST recall and FPR (percent).}\label{tab:low-fpr-results}
+\begin{tabular}{lrrrr}\toprule
+Model & VAL1 Recall & VAL1 FPR & VAL5 Recall & VAL5 FPR\\\midrule
+MLP & 67.02 & 2.58 & 78.40 & 7.20\\
+CNN & 67.33 & 2.31 & 78.40 & 7.29\\
+Lim 1D-CRNN & 75.96 & 3.73 & 84.31 & 6.89\\
+Phan-DNN & 65.60 & 1.91 & 75.78 & 5.11\\
+\bottomrule\end{tabular}\end{table}

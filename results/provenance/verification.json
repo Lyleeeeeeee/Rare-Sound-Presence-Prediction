@@ -1,0 +1,576 @@
+{
+  "status": "passed",
+  "fits": [
+    {
+      "task": "glassbreak",
+      "model": "mlp_2017",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "mlp_2017",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "mlp_2017",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "cnn_2017",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "cnn_2017",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "cnn_2017",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "lim_1d_crnn",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "lim_1d_crnn",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "lim_1d_crnn",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "phan_dnn",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "phan_dnn",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "phan_dnn",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_3x10_linear_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_3x10_linear_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_3x10_linear_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_linear_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_linear_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_linear_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_mlp_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_mlp_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_mlp_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_self_attention_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_self_attention_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_self_attention_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_lora_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_lora_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_lora_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "mlp_2017",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "mlp_2017",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "mlp_2017",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "cnn_2017",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "cnn_2017",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "cnn_2017",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "lim_1d_crnn",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "lim_1d_crnn",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "lim_1d_crnn",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "phan_dnn",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "phan_dnn",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "phan_dnn",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_3x10_linear_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_3x10_linear_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_3x10_linear_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_linear_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_linear_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_linear_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_mlp_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_mlp_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_mlp_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_self_attention_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_self_attention_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_self_attention_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_lora_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_lora_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_lora_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "mlp_2017",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "mlp_2017",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "mlp_2017",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "cnn_2017",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "cnn_2017",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "cnn_2017",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "lim_1d_crnn",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "lim_1d_crnn",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "lim_1d_crnn",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "phan_dnn",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "phan_dnn",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "phan_dnn",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_3x10_linear_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_3x10_linear_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_3x10_linear_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_linear_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_linear_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_linear_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_mlp_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_mlp_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_mlp_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_self_attention_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_self_attention_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_self_attention_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_lora_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_lora_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_lora_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    }
+  ],
+  "saved_fits": 81,
+  "baseline_curve_runs": 36,
+  "classification_and_ranking_metrics_recomputed": true,
+  "note": "BCE clipping may depend on historical score dtype; the published classification/ranking tables are verified."
+}

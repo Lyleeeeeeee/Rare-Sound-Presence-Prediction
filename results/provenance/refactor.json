@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "source_commit": "61f57620cc1da3412e84455255c997efb10f70e4",
+  "seed": 7,
+  "device": "cpu",
+  "checks": [
+    {
+      "model": "mlp_2017",
+      "initial_weights_match": true,
+      "parameters": 12651,
+      "max_logit_difference": 0.0
+    },
+    {
+      "model": "cnn_2017",
+      "initial_weights_match": true,
+      "parameters": 482785,
+      "max_logit_difference": 0.0
+    },
+    {
+      "model": "lim_1d_crnn",
+      "initial_weights_match": true,
+      "parameters": 1518209,
+      "max_logit_difference": 0.0
+    },
+    {
+      "model": "phan_dnn",
+      "initial_weights_match": true,
+      "parameters": 366337,
+      "max_logit_difference": 0.0
+    },
+    {
+      "model": "clap_3x10_linear_max",
+      "initial_weights_match": true,
+      "parameters": 513,
+      "max_logit_difference": 0.0
+    },
+    {
+      "model": "clap_15x4_linear_max",
+      "initial_weights_match": true,
+      "parameters": 513,
+      "max_logit_difference": 0.0
+    },
+    {
+      "model": "clap_15x4_mlp_max",
+      "initial_weights_match": true,
+      "parameters": 65793,
+      "max_logit_difference": 0.0
+    },
+    {
+      "model": "clap_15x4_self_attention_max",
+      "initial_weights_match": true,
+      "parameters": 132097,
+      "max_logit_difference": 0.0
+    },
+    {
+      "model": "clap_15x4_lora_max",
+      "initial_weights_match": true,
+      "parameters": 65793,
+      "max_logit_difference": 0.0
+    }
+  ],
+  "moved_helpers": [
+    {
+      "component": "Inputs",
+      "body_unchanged": true,
+      "ast_sha256": "259adb30fae6f7701ebc1c5addb1574600737b4879649607139ae6bc0c5e9206"
+    },
+    {
+      "component": "predict",
+      "body_unchanged": true,
+      "ast_sha256": "e5c856e8d629e76e7a3a7a778a0d56107fb95f5701fc5038a27e7d3c1bebacc5"
+    },
+    {
+      "component": "metrics",
+      "body_unchanged": true,
+      "ast_sha256": "51ab9b944ec6df4bcb171aebc1ab2a9864353ea97085ab4f1df4149f2de745d8"
+    },
+    {
+      "component": "choose_thresholds",
+      "body_unchanged": true,
+      "ast_sha256": "1b6c9b053149644bc5b9bb38f14190f3152e08172fc9fcfd736eb0ed4bdc88ce"
+    }
+  ],
+  "clap_and_lora_modules_unchanged": true,
+  "repository_tests_passed": 39
+}

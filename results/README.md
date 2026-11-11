@@ -1,18 +1,58 @@
-# Seven-model results
+# Results
 
-- `summary.md`: the main nine-model table and low-FPR operating points.
-- `metrics.csv`: three per-class rows and one macro row per model, including seed SDs; values are fractions.
-- `predictions/`: exact TEST recording order, labels, per-run probabilities, frozen VAL thresholds and presence metrics.
-- `validation/`: exact VAL recording order, labels, per-run probabilities, selected updates and thresholds.
-- `verification.json`: numerical checkpoint/frontend replay and training-path verification.
-- `provenance.json`: model/task/seed mapping, source-fit and selected-checkpoint hashes, and TRAIN-order hashes.
+This is the current recording-presence snapshot for the official 30-second DCASE 2017 Task 2 mixtures. The main comparison has **nine models**, three tasks and seeds 0/1/2 (81 fits). It combines preserved MLP/CNN/CLAP predictions with the verified Phan-DNN experiment and the new fixed-protocol Lim rerun.
 
-All nine models use the same official recordings, presence labels and splits. Results average seeds 0/1/2 independently; predictions are not ensembled. Report accuracy, F1, AP and AUROC as macro averages over the three tasks. Compute SD by first averaging tasks within each seed.
+## Read first
 
-The recorded runs preceded this repository refactor. These files preserve their predictions and VAL choices; cleaning did not retrain models, choose new thresholds or improve scores. The curated classifiers are checked against existing checkpoints, and the included table can be regenerated with `python run.py report --snapshot` without audio or weights.
+- [summary.md](summary.md): all nine main models and low-FPR operating points.
+- [baselines.md](baselines.md): MLP, CNN, Lim and Phan-DNN, used in the midway report.
+- [metrics.csv](metrics.csv): per-task and macro metrics with seed SD.
+- [provenance/](provenance/): source revisions, protocols and verification records.
+- [historical/](historical/): explicitly labeled earlier aggregates whose raw outputs are unavailable.
 
-The 2017-style MLP/CNN are presence adaptations with clip BCE and modern PyTorch training, not the original timing-supervised challenge submissions. They use a common 40-bin log-mel frontend and TRAIN-only normalization. CLAP uses external pretraining and a different internal frontend. The CNN has large gunshot seed variability at the fixed 360-update budget.
+## Recreate the tables
 
-The retained coarse CLAP baseline uses max of three independently classified 10-second chunks. It does not average/renormalize features before logistic regression. The fine heads use the same checkpoint on 15 overlapping four-second windows. Self-attention retains all windows until max; LoRA is a separate adaptation with the same MLP/max head.
+From the repository root:
 
-Low-FPR thresholds are selected on VAL at FPR <=1% or <=5%. TEST FPR can exceed the selected VAL budget, so read recall and actual TEST FPR together. The official TEST was inspected in earlier work; three optimizer seeds do not quantify uncertainty across new source recordings. These are presence metrics, not original challenge event-matching metrics.
+```bash
+python run.py report --snapshot
+```
+
+The command reads `predictions/` and writes a fresh table under `runs/official30/reports/`; it needs no audio, pretrained weights or retraining. The main configuration and saved snapshot contain the same nine model IDs. Incomplete or unexpected model/seed coverage is rejected.
+
+## Figures
+
+```bash
+python -m pip install -r analysis/results/requirements.txt
+python analysis/results/plot_results.py
+python analysis/results/export_latex.py
+```
+
+Both figures include **MLP, CNN, Lim and Phan-DNN**:
+
+![Four-model training curves](figures/training_curves.png)
+
+![Four-model TEST performance](figures/test_metrics.png)
+
+The training CSV and fit logs contain all nine class/seed runs per baseline, with 15 checkpoints each. Training BCE is the logged minibatch loss; ribbons are sample SD over class/seed runs, not confidence intervals. TEST error bars are SD over three seeds. Macro SD averages classes within each seed before computing the sample SD.
+
+## Saved records
+
+| Location | Contents |
+|---|---|
+| `predictions/<task>.json` | Recording IDs, labels, TEST probabilities, VAL thresholds and metrics for all nine models |
+| `validation/<task>.json` | Selected-checkpoint VAL probabilities, thresholds and selection updates |
+| `fit_logs/<baseline>/` | Complete saved fit records for the four baselines |
+| `training_curves.csv` | Mean/SD derived from the 36 baseline fit logs |
+| `provenance/verification.json` | Recomputed ranking/decision metrics and VAL threshold checks |
+| `provenance/sources.json` | Pinned source revisions, fit hashes and the Lim rerun audit |
+
+Audio, feature caches and trained checkpoints remain outside Git. The log-mel frontend uses the complete recording and TRAIN-only band normalization. No timing labels or external interference enter training. TEST recording IDs and labels match across all methods.
+
+Phan-DNN retains the paper's DNN hidden widths and background-rejection dropout, with the shared log-mel frontend, max frame score and clip BCE. The optional historical Temporal CNN + attention is a separate custom method. Its older score does not identify the DNN or the separate paper-inspired CNN.
+
+## Interpretation
+
+All values average independent seeds, not an ensemble. VAL selects checkpoints and thresholds; low-FPR tables report actual TEST FPR because validation constraints need not transfer. Fixed updates do not guarantee convergence, and model capacity, frontend and pretraining differ. Three-seed SD measures optimization variability, not independent-source uncertainty. TEST was examined in earlier project work; this is an exploratory course-project comparison.
+
+The historical seven-model provenance is retained for its original snapshot. Its file hashes refer to that pinned revision, not the newly combined JSON files. New log-mel protocol fingerprints may include the shared local CLAP asset hash; those baselines do not load CLAP weights. Timing measurements distinguish training/validation from cached-feature inference and omit an end-to-end comparison where it was not measured.

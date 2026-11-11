@@ -14,10 +14,10 @@ sys.path.insert(0, str(ROOT / "src"))
 class AssetTests(unittest.TestCase):
     def implementation(self):
         self.assertTrue(
-            (ROOT / "src/rare_sound/assets.py").is_file(),
+            (ROOT / "src/rare_sound/data/assets.py").is_file(),
             "Archive checksum utility missing",
         )
-        return importlib.import_module("rare_sound.assets")
+        return importlib.import_module("rare_sound.data.assets")
 
     def test_valid_bytes_match_declared_size_and_checksum(self):
         module = self.implementation()

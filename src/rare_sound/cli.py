@@ -24,8 +24,11 @@ def main(argv=None):
         if value:
             os.environ[name] = value
     if args.command == 'models':
-        from .models import MODEL_SPECS
-        for name, spec in MODEL_SPECS.items():
+        from .models import AVAILABLE_MODEL_SPECS, MODEL_SPECS
+        if args.arguments not in ([], ['--all']):
+            parser.error('models accepts only --all')
+        catalog = AVAILABLE_MODEL_SPECS if args.arguments else MODEL_SPECS
+        for name, spec in catalog.items():
             print(f'{name}: {spec.label}')
         return 0
     if args.command == 'check':
@@ -35,14 +38,19 @@ def main(argv=None):
         return int(bool(absent))
     if args.command == 'test':
         environment = os.environ.copy()
+        for name in list(environment):
+            if name.startswith('RARE_SOUND_'):
+                environment.pop(name)
         environment['PYTHONPATH'] = str(PROJECT_ROOT / 'src') + os.pathsep + environment.get('PYTHONPATH', '')
         return subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s',
                                str(PROJECT_ROOT / 'tests'), '-v'], env=environment).returncode
     if args.command == 'freeze':
-        from .artifacts import freeze_fits
+        from .training.checkpoints import freeze_fits
         freeze_fits()
         return 0
-    module = 'features' if args.command == 'cache' else args.command
+    modules = {'assets': 'data.assets', 'cache': 'data.features', 'train': 'training.train',
+               'evaluate': 'evaluation.evaluate', 'report': 'evaluation.report'}
+    module = modules[args.command]
     sys.argv = [f'rare_sound.{module}', *args.arguments]
     importlib.import_module(f'rare_sound.{module}').main()
     return 0

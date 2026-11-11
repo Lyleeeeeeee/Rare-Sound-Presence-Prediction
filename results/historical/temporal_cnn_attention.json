@@ -1,0 +1,29 @@
+{
+  "model": "temporal_cnn_attention",
+  "label": "Custom temporal CNN + attention",
+  "parameters": 915906,
+  "status": "historical aggregate only; raw outputs unavailable",
+  "reported_precision": "rounded to two decimal places in percentage units",
+  "architecture_source_commit": "e5390256bf52800649b1d769c980319b45a54d4b",
+  "score_source": "Previous project summary at the same commit; previously mislabeled as Phan AED-Net",
+  "score_verified_from_probabilities": false,
+  "accuracy": {
+    "glassbreak": 0.9253,
+    "gunshot": 0.8867,
+    "babycry": 0.9307,
+    "macro": 0.9142,
+    "macro_sd": 0.0042
+  },
+  "macro": {
+    "f1": 0.9127,
+    "ap": 0.9728,
+    "auroc": 0.9676
+  },
+  "low_fpr": {
+    "val1_recall": 0.7529,
+    "val1_fpr": 0.0151,
+    "val5_recall": 0.8849,
+    "val5_fpr": 0.0649
+  },
+  "note": "Preserved for provenance. These aggregates do not establish a score for Phan-DNN or the separate paper-CNN."
+}

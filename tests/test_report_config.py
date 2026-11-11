@@ -21,7 +21,7 @@ class ReportConfigTests(unittest.TestCase):
             environment['PYTHONPATH'] = str(ROOT/'src')
             environment['RARE_SOUND_EXPERIMENT_CONFIG'] = str(path)
             run = subprocess.run([sys.executable, '-c',
-                'import json; from rare_sound.report import METHODS; print(json.dumps(list(METHODS)))'],
+                'import json; from rare_sound.evaluation.report import METHODS; print(json.dumps(list(METHODS)))'],
                 env=environment, capture_output=True, text=True, timeout=30)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(json.loads(run.stdout), ['phan_dnn'])

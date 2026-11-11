@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "fits": [
+    {
+      "task": "glassbreak",
+      "seed": 0,
+      "updates": 360,
+      "best_step": 168,
+      "replay_max_absolute_difference": 0.0,
+      "metrics_recomputed": true,
+      "thresholds_recomputed": true,
+      "test_ids_match": true
+    },
+    {
+      "task": "glassbreak",
+      "seed": 1,
+      "updates": 360,
+      "best_step": 120,
+      "replay_max_absolute_difference": 0.0,
+      "metrics_recomputed": true,
+      "thresholds_recomputed": true,
+      "test_ids_match": true
+    },
+    {
+      "task": "glassbreak",
+      "seed": 2,
+      "updates": 360,
+      "best_step": 264,
+      "replay_max_absolute_difference": 0.0,
+      "metrics_recomputed": true,
+      "thresholds_recomputed": true,
+      "test_ids_match": true
+    },
+    {
+      "task": "gunshot",
+      "seed": 0,
+      "updates": 360,
+      "best_step": 288,
+      "replay_max_absolute_difference": 0.0,
+      "metrics_recomputed": true,
+      "thresholds_recomputed": true,
+      "test_ids_match": true
+    },
+    {
+      "task": "gunshot",
+      "seed": 1,
+      "updates": 360,
+      "best_step": 312,
+      "replay_max_absolute_difference": 0.0,
+      "metrics_recomputed": true,
+      "thresholds_recomputed": true,
+      "test_ids_match": true
+    },
+    {
+      "task": "gunshot",
+      "seed": 2,
+      "updates": 360,
+      "best_step": 336,
+      "replay_max_absolute_difference": 0.0,
+      "metrics_recomputed": true,
+      "thresholds_recomputed": true,
+      "test_ids_match": true
+    },
+    {
+      "task": "babycry",
+      "seed": 0,
+      "updates": 360,
+      "best_step": 312,
+      "replay_max_absolute_difference": 0.0,
+      "metrics_recomputed": true,
+      "thresholds_recomputed": true,
+      "test_ids_match": true
+    },
+    {
+      "task": "babycry",
+      "seed": 1,
+      "updates": 360,
+      "best_step": 264,
+      "replay_max_absolute_difference": 0.0,
+      "metrics_recomputed": true,
+      "thresholds_recomputed": true,
+      "test_ids_match": true
+    },
+    {
+      "task": "babycry",
+      "seed": 2,
+      "updates": 360,
+      "best_step": 192,
+      "replay_max_absolute_difference": 0.0,
+      "metrics_recomputed": true,
+      "thresholds_recomputed": true,
+      "test_ids_match": true
+    }
+  ],
+  "source_commit": "61f57620cc1da3412e84455255c997efb10f70e4",
+  "protocol_sha256": "a79da7d13fc7c68afbb7726a14f46e6dc59d4c324ee7cc66457f922934684aae",
+  "frozen_ledger_sha256": "4467820114669deeb11ad9ba757093044b4210aeaac0f0e161cc1e14c3f49255",
+  "manifest_sha256": "cb515c7f11fd03b465b03e0c6d5536900393bf2c8bf0c1c59e2c4cd818540d47"
+}

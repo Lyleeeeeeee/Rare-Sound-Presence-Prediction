@@ -1,8 +1,10 @@
 """Paired-seed summaries must reject incomplete or unexpected methods."""
 import copy
+from pathlib import Path
+import tempfile
 import unittest
 
-from rare_sound.report import METHODS, summarize
+from rare_sound.evaluation.report import METHODS, summarize, write_report
 
 
 class ReportTests(unittest.TestCase):
@@ -35,3 +37,12 @@ class ReportTests(unittest.TestCase):
         data['gunshot']['results'].append(dict(model='unexpected', seed=0))
         with self.assertRaises(ValueError):
             summarize(data)
+
+    def test_a_baseline_table_can_use_the_same_saved_summary_rows(self):
+        rows = [row for row in summarize(self.fixture()) if row['model'] == 'phan_dnn']
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            write_report(rows, output, methods={'phan_dnn': METHODS['phan_dnn']})
+            table = (output / 'summary.md').read_text()
+            self.assertIn(METHODS['phan_dnn'], table)
+            self.assertNotIn(METHODS['mlp_2017'], table)

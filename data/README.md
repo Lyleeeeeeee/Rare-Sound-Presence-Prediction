@@ -10,7 +10,7 @@ The study uses the provided 30-second DCASE 2017 Task 2 mixtures without regener
 | Gunshot | 500 | 500 | 500 |
 | Baby crying | 491 | 496 | 500 |
 
-Download the official mixture archives to the configured `archive_dir`, then run `python run.py assets` to verify them. The reader accesses individual WAV members directly from the ZIP files. The available corrected baby-cry file counts are retained consistently across all seven models.
+Download the official mixture archives to the configured `archive_dir`, then run `python run.py assets` to verify them. The reader accesses individual WAV members directly from the ZIP files. The corrected baby-cry file counts are retained consistently across all models.
 
 The model loader projects each manifest row to file, task, split, label, archive and member. Onset, duration and EBR metadata remain available for `analysis/data_analysis/` and do not enter training, checkpoint selection or TEST thresholds.
 
