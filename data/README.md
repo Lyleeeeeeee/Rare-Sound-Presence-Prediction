@@ -14,6 +14,8 @@ Download the official mixture archives to the configured `archive_dir`, then run
 
 The model loader projects each manifest row to file, task, split, label, archive and member. Onset, duration and EBR metadata remain available for `analysis/data_analysis/` and do not enter training, checkpoint selection or TEST thresholds.
 
+CLAP cache types are separate: `clap3` has 3 global embeddings, `clap15` has 15 global embeddings, and `clap15_temporal` has 195 temporal embeddings. The last two use identical 15 overlapping four-second audio views and zero-padding. Temporal masking depends only on input duration. `--prefix` for `clap15_temporal` also stores the original 15x64x768 frozen prefix used by E.
+
 The original challenge evaluates event detection with timing outputs. This repository reports recording-level presence metrics and does not reproduce those leaderboard event scores.
 
 Sources: [development data](https://zenodo.org/records/401395), [evaluation data](https://zenodo.org/records/1160455), [task description](https://dcase.community/challenge2017/task-rare-sound-event-detection).

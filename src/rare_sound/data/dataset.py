@@ -60,7 +60,7 @@ def view_audio(wave, features):
         raise ValueError('Expected complete finite mono30 audio at48kHz')
     if features == 'clap3':
         return [wave[start:start + 480000] for start in (0, 480000, 960000)]
-    if features == 'clap15':
+    if features in ('clap15', 'clap15_temporal'):
         return slice_windows(wave, 15)
     raise ValueError(f'Unknown CLAP view schedule: {features}')
 

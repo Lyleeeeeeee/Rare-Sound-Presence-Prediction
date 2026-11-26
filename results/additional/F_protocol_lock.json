@@ -1,0 +1,42 @@
+{
+  "method": "lora_selfattn_max",
+  "internal_engine_arm": "lora_max",
+  "sources": {
+    "research/midway/max_context_ablation/experiment.py": "a91dd91a216d5924b5b8ddc03bcf5ce653e1c4c046b479d08a11e71bf34f17e2",
+    "research/midway/max_context_ablation/test_experiment.py": "4cc59f660a652b8670af441270f1abd145f5d5d7cd623ac8b73cf5623ceadcc4",
+    "research/midway/max_context_ablation/PROTOCOL.md": "fb454e326ae40c967a1ffc4683485b953b6b9c37daaf178bc9e4d47bc88a8804",
+    "research/midway/clap_head_ablation/ablation.py": "f2c689d7801c1a3794d5e9fe2c59c3e11534125a222159217734f130cc5ed663",
+    "rare-sound-presence/data/official30/manifest.json": "cb515c7f11fd03b465b03e0c6d5536900393bf2c8bf0c1c59e2c4cd818540d47",
+    "rare-sound-presence/src/rare_sound/encoder.py": "058fac1f575d1d312ba33db5cd905e8318ecf530943e2720afc59d0d4e5337ef",
+    "rare-sound-presence/src/rare_sound/benchmark.py": "2cc0af3862f93012ceaba0769a13b4a2d7240d89675286b56f0992ad69c1fea0",
+    "research/audio_feasibility/model/config.json": "9efb9557bc804f2ca6e394486af2e45dfed0b18554909735a99c6220b84e4288",
+    "research/audio_feasibility/model/preprocessor_config.json": "9739f58296aa6f9ac18008fd0150fb2649bc554985fbde86d0a4041c882ac753",
+    "research/midway/lora_selfattn_max/experiment.py": "d429a9d1cc359c5c00fbd1f7ebb967726b85f2ff9e4ef800e2f07e963b7f4d18",
+    "research/midway/lora_selfattn_max/test_experiment.py": "4b47d0be15df8fdf8eb59f120a6b71831922cafa24760bce20c3935116c4cbad",
+    "research/midway/lora_selfattn_max/PROTOCOL.md": "3eb33a65523a31881f15fe32131918a4b49fc3208ea07d88f16da79fdea556a9",
+    "research/midway/max_context_ablation/protocol_lock.json": "6a9135a134a3c359b74fc39a18d73beeb49fcf0bfba37676dec7bf2a30ed2e3e",
+    "research/midway/max_context_ablation/input_hashes.json": "1d51d4ee33270fa8724136a8b00a5d11d96e7922a2c230abed693eb7663963d0",
+    "research/midway/max_context_ablation/pretest_frozen_files.json": "a182f60f35dac75b03f3ee6499f8741e3bd62beaebe3060fbc81de1c960e6dc1",
+    "research/midway/max_context_ablation/results.json": "ad23932f0c03ebaab1aacebe43ff09588f0e3a08222626aaf82074aa4e195d23"
+  },
+  "input_hashes_sha256": "1d51d4ee33270fa8724136a8b00a5d11d96e7922a2c230abed693eb7663963d0",
+  "tasks": [
+    "glassbreak",
+    "gunshot",
+    "babycry"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "updates": 360,
+  "batch": 32,
+  "microbatch": 4,
+  "validation_every": 24,
+  "head_parameters": 132097,
+  "adapter_parameters": 12288,
+  "head_lr": 0.001,
+  "adapter_lr": 0.0001,
+  "weight_decay": 0.0001
+}

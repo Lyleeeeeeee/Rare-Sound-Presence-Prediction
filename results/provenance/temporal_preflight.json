@@ -1,0 +1,217 @@
+{
+  "torch_version": "2.14.1",
+  "mps": true,
+  "records": [
+    {
+      "task": "glassbreak",
+      "train_files": [
+        "mixture_devtrain_glassbreak_001_1b64910e70b60369e097924340bd72d7.wav",
+        "mixture_devtrain_glassbreak_000_d89a6bc22fba3b6efcb7b618ebed92cd.wav"
+      ],
+      "zero_adapter_global_error": 1.4901161193847656e-08,
+      "map_shape": [
+        30,
+        768,
+        2,
+        32
+      ],
+      "dense_shape": [
+        2,
+        195,
+        512
+      ],
+      "gradient_audit": [
+        {
+          "block.attention.self.query.A": 0.0,
+          "block.attention.self.query.B": 0.0003583954239729792,
+          "block.attention.self.value.A": 0.0,
+          "block.attention.self.value.B": 0.000685106439050287
+        },
+        {
+          "block.attention.self.query.A": 1.3128344107826706e-05,
+          "block.attention.self.query.B": 0.0004262958827894181,
+          "block.attention.self.value.A": 1.2796834198525175e-05,
+          "block.attention.self.value.B": 0.0005913031636737287
+        },
+        {
+          "block.attention.self.query.A": 2.44042748818174e-05,
+          "block.attention.self.query.B": 0.0007181523833423853,
+          "block.attention.self.value.A": 2.5177803763654083e-05,
+          "block.attention.self.value.B": 0.0009527933434583247
+        }
+      ],
+      "two_record_microstep_seconds": [
+        0.5048746250104159,
+        0.04790033295284957,
+        0.038527583004906774
+      ]
+    },
+    {
+      "task": "gunshot",
+      "train_files": [
+        "mixture_devtrain_gunshot_000_678050f1b20b7c12dbe609ab06c4e458.wav",
+        "mixture_devtrain_gunshot_002_590314a2effaf3df7b5805de44f34b05.wav"
+      ],
+      "zero_adapter_global_error": 1.4901161193847656e-08,
+      "map_shape": [
+        30,
+        768,
+        2,
+        32
+      ],
+      "dense_shape": [
+        2,
+        195,
+        512
+      ],
+      "gradient_audit": [
+        {
+          "block.attention.self.query.A": 0.0,
+          "block.attention.self.query.B": 0.00013476095045916736,
+          "block.attention.self.value.A": 0.0,
+          "block.attention.self.value.B": 0.0005570747889578342
+        },
+        {
+          "block.attention.self.query.A": 7.082910087774508e-06,
+          "block.attention.self.query.B": 0.000208270808798261,
+          "block.attention.self.value.A": 1.1596979675232433e-05,
+          "block.attention.self.value.B": 0.0006412775255739689
+        },
+        {
+          "block.attention.self.query.A": 1.819332283048425e-05,
+          "block.attention.self.query.B": 0.00041165173752233386,
+          "block.attention.self.value.A": 2.7247364414506592e-05,
+          "block.attention.self.value.B": 0.0009481983724981546
+        }
+      ],
+      "two_record_microstep_seconds": [
+        0.10502600006293505,
+        0.05260070797521621,
+        0.04421099997125566
+      ]
+    },
+    {
+      "task": "babycry",
+      "train_files": [
+        "mixture_devtrain_babycry_002_4f125ae66e568740491c222c1e1232e4.wav",
+        "mixture_devtrain_babycry_000_07a75692b15446e9fbf6cc3afaf96097.wav"
+      ],
+      "zero_adapter_global_error": 1.4901161193847656e-08,
+      "map_shape": [
+        30,
+        768,
+        2,
+        32
+      ],
+      "dense_shape": [
+        2,
+        195,
+        512
+      ],
+      "gradient_audit": [
+        {
+          "block.attention.self.query.A": 0.0,
+          "block.attention.self.query.B": 0.0002175995905417949,
+          "block.attention.self.value.A": 0.0,
+          "block.attention.self.value.B": 0.0005543393781408668
+        },
+        {
+          "block.attention.self.query.A": 5.583352958637988e-06,
+          "block.attention.self.query.B": 0.0003061109746340662,
+          "block.attention.self.value.A": 7.511509465985e-06,
+          "block.attention.self.value.B": 0.0005925875157117844
+        },
+        {
+          "block.attention.self.query.A": 1.15138582259533e-05,
+          "block.attention.self.query.B": 0.00023677446006331593,
+          "block.attention.self.value.A": 2.642553226905875e-05,
+          "block.attention.self.value.B": 0.000676993397064507
+        }
+      ],
+      "two_record_microstep_seconds": [
+        0.09775037504732609,
+        0.047873875009827316,
+        0.048987583024427295
+      ]
+    }
+  ],
+  "head_parameters": 65793,
+  "adapter_parameters": 12288,
+  "anchors_seconds": [
+    0.15151515151515152,
+    0.46432062561094817,
+    0.777126099706745,
+    1.0899315738025417,
+    1.4027370478983383,
+    1.715542521994135,
+    2.0283479960899315,
+    2.3411534701857284,
+    2.653958944281525,
+    2.9667644183773216,
+    3.279569892473118,
+    3.5923753665689153,
+    3.9051808406647117,
+    4.217986314760508,
+    4.5307917888563045,
+    4.843597262952102,
+    5.156402737047898,
+    5.469208211143695,
+    5.782013685239492,
+    6.094819159335288,
+    6.407624633431085,
+    6.720430107526881,
+    7.033235581622679,
+    7.346041055718476,
+    7.658846529814272,
+    7.9716520039100685,
+    8.284457478005866,
+    8.597262952101662,
+    8.910068426197459,
+    9.222873900293255,
+    9.535679374389053,
+    9.84848484848485
+  ],
+  "valid_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "scores_per_record": 195,
+  "frozen_base_gradients": false,
+  "zero_adapter_dense_cache_replay": [
+    {
+      "task": "glassbreak",
+      "max_error": 0.0,
+      "files": [
+        "mixture_devtrain_glassbreak_001_1b64910e70b60369e097924340bd72d7.wav",
+        "mixture_devtrain_glassbreak_000_d89a6bc22fba3b6efcb7b618ebed92cd.wav"
+      ]
+    },
+    {
+      "task": "gunshot",
+      "max_error": 0.0,
+      "files": [
+        "mixture_devtrain_gunshot_000_678050f1b20b7c12dbe609ab06c4e458.wav",
+        "mixture_devtrain_gunshot_002_590314a2effaf3df7b5805de44f34b05.wav"
+      ]
+    },
+    {
+      "task": "babycry",
+      "max_error": 0.0,
+      "files": [
+        "mixture_devtrain_babycry_002_4f125ae66e568740491c222c1e1232e4.wav",
+        "mixture_devtrain_babycry_000_07a75692b15446e9fbf6cc3afaf96097.wav"
+      ]
+    }
+  ]
+}

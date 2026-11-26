@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "models_checked": 18,
+  "selected_checkpoint_replay": [
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_linear_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_linear_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_linear_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_lora_self_attention_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_lora_self_attention_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_lora_self_attention_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_linear_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_linear_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_linear_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_lora_self_attention_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_lora_self_attention_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_lora_self_attention_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_linear_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_linear_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_linear_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_lora_self_attention_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_lora_self_attention_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_lora_self_attention_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    }
+  ],
+  "temporal_B_matches_global_B_initialization_and_sample_order": true,
+  "max_probability_difference": 0.0
+}

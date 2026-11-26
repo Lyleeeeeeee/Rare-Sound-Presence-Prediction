@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "raw_audio_cache_smoke": [
+    {
+      "task": "glassbreak",
+      "files": [
+        "mixture_devtrain_glassbreak_001_1b64910e70b60369e097924340bd72d7.wav",
+        "mixture_devtrain_glassbreak_000_d89a6bc22fba3b6efcb7b618ebed92cd.wav"
+      ],
+      "feature_max_error": 0.0,
+      "prefix_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "files": [
+        "mixture_devtrain_gunshot_000_678050f1b20b7c12dbe609ab06c4e458.wav",
+        "mixture_devtrain_gunshot_002_590314a2effaf3df7b5805de44f34b05.wav"
+      ],
+      "feature_max_error": 0.0,
+      "prefix_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "files": [
+        "mixture_devtrain_babycry_002_4f125ae66e568740491c222c1e1232e4.wav",
+        "mixture_devtrain_babycry_000_07a75692b15446e9fbf6cc3afaf96097.wav"
+      ],
+      "feature_max_error": 0.0,
+      "prefix_max_error": 0.0
+    }
+  ],
+  "selected_checkpoint_replay": [
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_mlp_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_mlp_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_mlp_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_lora_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_lora_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "glassbreak",
+      "model": "clap_15x4_lora_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_mlp_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_mlp_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_mlp_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_lora_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_lora_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "gunshot",
+      "model": "clap_15x4_lora_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_mlp_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_mlp_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_mlp_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_lora_max",
+      "seed": 0,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_lora_max",
+      "seed": 1,
+      "test_probability_max_error": 0.0
+    },
+    {
+      "task": "babycry",
+      "model": "clap_15x4_lora_max",
+      "seed": 2,
+      "test_probability_max_error": 0.0
+    }
+  ],
+  "models_checked": 18,
+  "exact_device": "mps_tail+cpu_head",
+  "max_probability_difference": 0.0
+}

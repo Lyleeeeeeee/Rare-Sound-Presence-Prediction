@@ -1,0 +1,14 @@
+{
+  "new_fits": 18,
+  "controls": 18,
+  "predictions_checked": 18,
+  "frozen_files_unchanged": true,
+  "exact_test_ids_and_labels": true,
+  "independent_metrics": true,
+  "independent_thresholds": true,
+  "val_only_selection": true,
+  "matched_initial_heads": true,
+  "matched_initial_adapters": true,
+  "matched_sample_schedules": true,
+  "unchanged_trainable_capacity": true
+}

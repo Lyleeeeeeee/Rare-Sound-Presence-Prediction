@@ -5,6 +5,7 @@ import math
 import torch
 from torch import nn
 from transformers import ClapModel
+from .temporal import project_temporal, unfold_map
 
 
 class LoRALinear(nn.Module):
@@ -43,7 +44,7 @@ def load_full(path):
     return model
 
 
-def full_with_prefix(model, inputs):
+def full_with_prefix(model, inputs, temporal_readout=False):
     captured = {}
     block = model.audio_model.audio_encoder.layers[3].blocks[1]
 
@@ -53,14 +54,19 @@ def full_with_prefix(model, inputs):
     handle = block.register_forward_pre_hook(hook)
     try:
         with torch.no_grad():
-            features = model.get_audio_features(**inputs)
+            if temporal_readout:
+                outputs = model.audio_model(**inputs)
+                features = project_temporal(outputs.last_hidden_state, model.audio_projection)
+            else:
+                features = model.get_audio_features(**inputs)
     finally:
         handle.remove()
     return captured["prefix"], features, captured["dimensions"]
 
 
 class AudioTail(nn.Module):
-    def __init__(self, model, rank=4, alpha=4, enable_lora=True, dropout=0.0):
+    def __init__(self, model, rank=4, alpha=4, enable_lora=True, dropout=0.0,
+                 temporal_readout=False):
         super().__init__()
         enc = model.audio_model.audio_encoder
         self.block = copy.deepcopy(enc.layers[3].blocks[1])
@@ -69,6 +75,7 @@ class AudioTail(nn.Module):
         self.pool = copy.deepcopy(enc.avgpool)
         self.resolution = tuple(enc.input_resolutions[-1])
         self.freq_ratio = enc.freq_ratio
+        self.temporal_readout = temporal_readout
         self.requires_grad_(False)
         if enable_lora:
             for name in ["query", "value"]:
@@ -80,18 +87,14 @@ class AudioTail(nn.Module):
                 )
         self.eval()
 
-    def forward(self, prefix):
+    def feature_map(self, prefix):
         h = self.norm(self.block(prefix, self.resolution)[0])
-        batch, _, channels = h.shape
-        height, width = self.resolution
-        h = h.permute(0, 2, 1).contiguous().reshape(batch, channels, height, width)
-        c = height // self.freq_ratio
-        h = (
-            h.reshape(batch, channels, height // c, c, width)
-            .permute(0, 1, 3, 2, 4)
-            .contiguous()
-            .reshape(batch, channels, c, -1)
-        )
+        return unfold_map(h, self.resolution, self.freq_ratio)
+
+    def forward(self, prefix):
+        h = self.feature_map(prefix)
+        if self.temporal_readout:
+            return project_temporal(h, self.projection)
         latent = self.pool(torch.flatten(h, 2)).flatten(1)
         return torch.nn.functional.normalize(self.projection(latent), dim=-1)
 

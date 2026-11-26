@@ -1,0 +1,12 @@
+{
+  "mlp_max": {
+    "mean_fit_seconds": 8.218802800997057,
+    "sum_fit_seconds": 73.96922520897351
+  },
+  "lora_max": {
+    "mean_fit_seconds": 658.7586503566708,
+    "sum_fit_seconds": 5928.827853210038
+  },
+  "dense_trainval_cache_seconds": 44.82443416793831,
+  "trainval_dense_cache_bytes": 1791928704
+}

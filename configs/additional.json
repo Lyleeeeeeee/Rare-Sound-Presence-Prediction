@@ -1,0 +1,37 @@
+{
+  "experiment": "official30_additional",
+  "tasks": [
+    "glassbreak",
+    "gunshot",
+    "babycry"
+  ],
+  "models": [
+    "clap_3x10_linear_max",
+    "clap_15x4_self_attention_max",
+    "clap_15x4_lora_self_attention_max"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "clip_seconds": 30,
+  "optimizer_updates": 360,
+  "validation_every_updates": 24,
+  "effective_batch_clips": 32,
+  "clap_microbatch_clips": 4,
+  "mlp_microbatch_clips": 32,
+  "cnn_microbatch_clips": 4,
+  "head_lr": 0.001,
+  "lora_lr": 0.0001,
+  "weight_decay": 0.0001,
+  "rank": 4,
+  "alpha": 4,
+  "device": "mps",
+  "checkpoint_selection": "highest VAL AP; earliest tie",
+  "threshold_selection": "highest VAL accuracy; highest threshold on ties",
+  "low_fpr_budgets": [
+    0.01,
+    0.05
+  ]
+}

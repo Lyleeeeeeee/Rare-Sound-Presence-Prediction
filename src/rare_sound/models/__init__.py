@@ -10,6 +10,7 @@ class ModelSpec:
     chunks: int = 0
     self_attention: bool = False
     lora: bool = False
+    temporal_readout: bool = False
 
 
 MODEL_SPECS = {
@@ -17,19 +18,31 @@ MODEL_SPECS = {
     'cnn_2017': ModelSpec('2017-style CNN (presence adaptation)', 'logmel', 'cnn'),
     'lim_1d_crnn': ModelSpec('Lim 1D-CRNN (presence adaptation)', 'logmel', 'lim_crnn'),
     'phan_dnn': ModelSpec('Phan-DNN (presence adaptation)', 'logmel', 'phan_dnn'),
-    'clap_3x10_linear_max': ModelSpec('CLAP + linear + max, 3 x 10s', 'clap3', 'linear', 3),
-    'clap_15x4_linear_max': ModelSpec('CLAP + linear + max, 15 x 4s', 'clap15', 'linear', 15),
-    'clap_15x4_mlp_max': ModelSpec('CLAP + MLP + max, 15 x 4s', 'clap15', 'mlp', 15),
+    'clap_15x4_linear_max': ModelSpec(
+        'B: CLAP temporal + linear + max, 195 positions', 'clap15_temporal', 'linear', 15,
+        temporal_readout=True),
+    'clap_15x4_mlp_max': ModelSpec(
+        'CLAP temporal + MLP + max, 195 positions', 'clap15_temporal', 'mlp', 15,
+        temporal_readout=True),
+    'clap_15x4_lora_max': ModelSpec(
+        'LoRA-CLAP temporal + MLP + max, 195 positions', 'clap15_temporal', 'mlp', 15,
+        lora=True, temporal_readout=True),
+}
+
+ADDITIONAL_MODEL_SPECS = {
+    'clap_3x10_linear_max': ModelSpec('A: CLAP + linear + max, 3 x 10s', 'clap3', 'linear', 3),
     'clap_15x4_self_attention_max': ModelSpec(
-        'CLAP + MLP + self-attention + max', 'clap15', 'mlp', 15, self_attention=True),
-    'clap_15x4_lora_max': ModelSpec('LoRA-CLAP + MLP + max', 'clap15', 'mlp', 15, lora=True),
+        'D: CLAP global windows + MLP + self-attention + max', 'clap15', 'mlp', 15, self_attention=True),
+    'clap_15x4_lora_self_attention_max': ModelSpec(
+        'F: LoRA-CLAP global windows + MLP + self-attention + max', 'clap15', 'mlp', 15,
+        self_attention=True, lora=True),
 }
 
 EXPERIMENTAL_MODEL_SPECS = {
     'temporal_cnn_attention': ModelSpec('Custom temporal CNN + attention', 'logmel', 'temporal_cnn_attention'),
     'phan_cnn_experimental': ModelSpec('Phan-inspired CNN (experimental)', 'logmel', 'phan_cnn'),
 }
-AVAILABLE_MODEL_SPECS = MODEL_SPECS | EXPERIMENTAL_MODEL_SPECS
+AVAILABLE_MODEL_SPECS = MODEL_SPECS | ADDITIONAL_MODEL_SPECS | EXPERIMENTAL_MODEL_SPECS
 
 # Preserve the factory behavior of the pinned pre-cleanup source. These old IDs
 # are not shown by the CLI and must not identify the historical attention score.
@@ -70,6 +83,6 @@ def build_classifier(name, seed):
         from .experimental.phan_cnn import PhanCNN
         return PhanCNN()
     from .clap import WindowClassifier
-    spec = MODEL_SPECS[name]
+    spec = AVAILABLE_MODEL_SPECS[name]
     return WindowClassifier(spec.head, spec.self_attention, seed)
 

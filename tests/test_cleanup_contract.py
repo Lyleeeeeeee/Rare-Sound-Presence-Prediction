@@ -31,13 +31,13 @@ class CleanupContractTests(unittest.TestCase):
             self.assertEqual(logits.shape, (2,))
             self.assertTrue(torch.isfinite(logits).all())
 
-    def test_cli_catalog_lists_the_nine_reproducible_comparisons(self):
+    def test_cli_catalog_lists_the_seven_main_comparisons(self):
         result = subprocess.run([sys.executable, str(ROOT/'run.py'), 'models'],
                                 capture_output=True, text=True, check=True)
         names = [line.split(':', 1)[0] for line in result.stdout.splitlines() if ':' in line]
         self.assertEqual(names, ['mlp_2017', 'cnn_2017', 'lim_1d_crnn', 'phan_dnn',
-                         'clap_3x10_linear_max', 'clap_15x4_linear_max',
-                         'clap_15x4_mlp_max', 'clap_15x4_self_attention_max',
+                         'clap_15x4_linear_max',
+                         'clap_15x4_mlp_max',
                          'clap_15x4_lora_max'])
 
     def test_descriptive_legacy_name_preserves_original_weights_and_predictions(self):

@@ -7,7 +7,7 @@ import numpy as np
 
 from ..runtime import CFG, PATHS
 
-from ..models import AVAILABLE_MODEL_SPECS
+from ..models import AVAILABLE_MODEL_SPECS, ADDITIONAL_MODEL_SPECS
 
 METHODS = {name: AVAILABLE_MODEL_SPECS[name].label for name in CFG['models']}
 TASKS = ["glassbreak", "gunshot", "babycry"]
@@ -38,14 +38,15 @@ def extract(record):
     }
 
 
-def summarize(task_results):
+def summarize(task_results, methods=None):
+    methods = METHODS if methods is None else methods
     rows = []
     for task in TASKS:
         actual = [(r["model"], r["seed"]) for r in task_results[task]["results"]]
-        expected = [(name, seed) for name in METHODS for seed in [0, 1, 2]]
+        expected = [(name, seed) for name in methods for seed in [0, 1, 2]]
         if len(actual) != len(expected) or set(actual) != set(expected):
             raise ValueError(f"Expected configured models and seeds0/1/2: {task}")
-    for method in METHODS:
+    for method in methods:
         by_task = {}
         for task in TASKS:
             records = [
@@ -143,20 +144,25 @@ def main():
     )
     from pathlib import Path
     parser.add_argument("--out", type=Path, help="Report output directory")
+    parser.add_argument('--additional', action='store_true', help='Use preserved A/D/F snapshot results')
     args = parser.parse_args()
+    if args.additional and not args.snapshot:
+        parser.error('--additional requires --snapshot; use configs/additional.json for fresh runs')
+    methods = ({name: spec.label for name, spec in ADDITIONAL_MODEL_SPECS.items()}
+               if args.additional else METHODS)
     tasks = {}
     for task in TASKS:
         path = (
-            PATHS.root / "results/predictions" / f"{task}.json"
+            PATHS.root / ("results/additional/predictions" if args.additional else "results/predictions") / f"{task}.json"
             if args.snapshot
             else PATHS.run_dir / "predictions" / f"{task}.json"
         )
         tasks[task] = json.loads(path.read_text())
-    rows = summarize(tasks)
-    output = args.out or PATHS.run_dir / "reports"
-    write_report(rows, output)
+    rows = summarize(tasks, methods=methods)
+    output = args.out or PATHS.run_dir / ('additional_reports' if args.additional else 'reports')
+    write_report(rows, output, methods=methods)
     print(
-        f"Wrote {len(METHODS)} methods / {len(rows)} class-and-macro rows to {output}"
+        f"Wrote {len(methods)} methods / {len(rows)} class-and-macro rows to {output}"
     )
 
 

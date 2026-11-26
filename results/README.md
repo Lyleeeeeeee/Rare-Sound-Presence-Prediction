@@ -1,58 +1,26 @@
-# Results
+# Main results
 
-This is the current recording-presence snapshot for the official 30-second DCASE 2017 Task 2 mixtures. The main comparison has **nine models**, three tasks and seeds 0/1/2 (81 fits). It combines preserved MLP/CNN/CLAP predictions with the verified Phan-DNN experiment and the new fixed-protocol Lim rerun.
+The main snapshot contains four log-mel baselines and the temporal versions of B/C/E: seven models, three tasks, seeds 0/1/2, and 63 selected fits. [Additional A/D/F results](additional/README.md) are stored separately and do not appear in the main table.
 
-## Read first
-
-- [summary.md](summary.md): all nine main models and low-FPR operating points.
-- [baselines.md](baselines.md): MLP, CNN, Lim and Phan-DNN, used in the midway report.
-- [metrics.csv](metrics.csv): per-task and macro metrics with seed SD.
-- [provenance/](provenance/): source revisions, protocols and verification records.
-- [historical/](historical/): explicitly labeled earlier aggregates whose raw outputs are unavailable.
-
-## Recreate the tables
-
-From the repository root:
+- `summary.md` and `metrics.csv`: main accuracy, F1, AP, AUROC and low-FPR results.
+- `baselines.md`: the four midway-report baselines; their results are unchanged.
+- `predictions/` and `validation/`: matched recording IDs, labels, probabilities, VAL thresholds and selected updates for the seven main models.
+- `fit_logs/<model>/`: all 63 main selected-fit records.
+- `provenance/`: source revisions, experiment protocols, input/checkpoint hashes and integration audits.
+- `figures/`, `latex/`, `training_curves.csv`: the unchanged four-baseline figures, tables and training traces.
+- `historical/`: explicitly labeled earlier aggregates for unrelated historical methods.
 
 ```bash
 python run.py report --snapshot
-```
-
-The command reads `predictions/` and writes a fresh table under `runs/official30/reports/`; it needs no audio, pretrained weights or retraining. The main configuration and saved snapshot contain the same nine model IDs. Incomplete or unexpected model/seed coverage is rejected.
-
-## Figures
-
-```bash
-python -m pip install -r analysis/results/requirements.txt
+python run.py report --snapshot --additional
 python analysis/results/plot_results.py
 python analysis/results/export_latex.py
 ```
 
-Both figures include **MLP, CNN, Lim and Phan-DNN**:
+Both report commands recompute tables from their respective saved probabilities; no audio, weights or training are needed. Main and additional model/seed coverage are checked independently. Figure scripts continue to show the four log-mel baselines.
 
-![Four-model training curves](figures/training_curves.png)
+B/C/E share 195 temporal positions from the same 15 four-second views. B has one shared linear layer; C has a shared MLP; E adds the same final-block query/value LoRA. No timing labels or external interference enter training. Older global-readout B/C/E are preserved in Git history.
 
-![Four-model TEST performance](figures/test_metrics.png)
+The temporal C/E integration audit replays all 18 selected checkpoints and checks fresh raw-audio cache parity. B and the optional F are checked in the revised integration audit. Predictions and VAL-selected thresholds are independently audited for both folders. The copied original protocols describe their historical experiment scope; repository integration was requested afterward.
 
-The training CSV and fit logs contain all nine class/seed runs per baseline, with 15 checkpoints each. Training BCE is the logged minibatch loss; ribbons are sample SD over class/seed runs, not confidence intervals. TEST error bars are SD over three seeds. Macro SD averages classes within each seed before computing the sample SD.
-
-## Saved records
-
-| Location | Contents |
-|---|---|
-| `predictions/<task>.json` | Recording IDs, labels, TEST probabilities, VAL thresholds and metrics for all nine models |
-| `validation/<task>.json` | Selected-checkpoint VAL probabilities, thresholds and selection updates |
-| `fit_logs/<baseline>/` | Complete saved fit records for the four baselines |
-| `training_curves.csv` | Mean/SD derived from the 36 baseline fit logs |
-| `provenance/verification.json` | Recomputed ranking/decision metrics and VAL threshold checks |
-| `provenance/sources.json` | Pinned source revisions, fit hashes and the Lim rerun audit |
-
-Audio, feature caches and trained checkpoints remain outside Git. The log-mel frontend uses the complete recording and TRAIN-only band normalization. No timing labels or external interference enter training. TEST recording IDs and labels match across all methods.
-
-Phan-DNN retains the paper's DNN hidden widths and background-rejection dropout, with the shared log-mel frontend, max frame score and clip BCE. The optional historical Temporal CNN + attention is a separate custom method. Its older score does not identify the DNN or the separate paper-inspired CNN.
-
-## Interpretation
-
-All values average independent seeds, not an ensemble. VAL selects checkpoints and thresholds; low-FPR tables report actual TEST FPR because validation constraints need not transfer. Fixed updates do not guarantee convergence, and model capacity, frontend and pretraining differ. Three-seed SD measures optimization variability, not independent-source uncertainty. TEST was examined in earlier project work; this is an exploratory course-project comparison.
-
-The historical seven-model provenance is retained for its original snapshot. Its file hashes refer to that pinned revision, not the newly combined JSON files. New log-mel protocol fingerprints may include the shared local CLAP asset hash; those baselines do not load CLAP weights. Timing measurements distinguish training/validation from cached-feature inference and omit an end-to-end comparison where it was not measured.
+All scores average independent seeds, not an ensemble. Macro SD first averages classes within each seed. VAL1/VAL5 thresholds target at most 1%/5% VAL FPR; tables show actual TEST recall/FPR. These constraints need not transfer to TEST. TEST has been examined previously, and these course-project experiments do not establish uncertainty across new recording sources. Logged fit timers exclude initial full-backbone extraction and may overlap across processes or cross local pause/resume.

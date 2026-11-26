@@ -20,14 +20,15 @@ class ModelRunner:
             from .lora import AudioTail, load_full
             base = load_full(PATHS.clap_model_dir)
             torch.manual_seed(20261023 + seed)
-            self.tail = AudioTail(base, rank=CFG['rank'], alpha=CFG['alpha']).to(CFG['device']).eval()
+            self.tail = AudioTail(base, rank=CFG['rank'], alpha=CFG['alpha'],
+                                  temporal_readout=self.spec.temporal_readout).to(CFG['device']).eval()
             del base
 
     def embeddings(self, features):
         if self.tail is None:
             return features.to(self.device)
         encoded = self.tail(features.flatten(0, 1).to(CFG['device']))
-        return encoded.reshape(len(features), 15, 512).cpu()
+        return encoded.reshape(len(features), -1, 512).cpu()
 
     def logits(self, features):
         return self.head(self.embeddings(features))

@@ -10,10 +10,8 @@
     "cnn_2017",
     "lim_1d_crnn",
     "phan_dnn",
-    "clap_3x10_linear_max",
     "clap_15x4_linear_max",
     "clap_15x4_mlp_max",
-    "clap_15x4_self_attention_max",
     "clap_15x4_lora_max"
   ],
   "seeds": [

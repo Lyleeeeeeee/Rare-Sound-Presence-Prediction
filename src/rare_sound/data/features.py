@@ -84,6 +84,8 @@ def load_features(task, kind, group):
     features = np.load(path, mmap_mode='r')
     if len(features) != len(indices):
         raise ValueError('Incomplete feature cache')
+    if kind == 'clap15_temporal' and features.shape[1:] != (195, 512):
+        raise ValueError('Temporal CLAP cache must contain195x512 features per recording')
     return features, indices
 
 
@@ -94,8 +96,8 @@ def cache(task, kind, group, prefix=False):
     lock_run()
     if group == 'test':
         verify_frozen()
-    if prefix and kind != 'clap15':
-        raise ValueError('--prefix applies only to the retained fine-window LoRA model')
+    if prefix and kind not in ('clap15', 'clap15_temporal'):
+        raise ValueError('--prefix applies only to fine-window CLAP features')
     rows = rows_for(task)
     indices = group_indices(rows, group)
     path, metadata_path = cache_files(task, kind, group)
@@ -106,7 +108,9 @@ def cache(task, kind, group, prefix=False):
             load_features(task, 'prefix15', group)
         return
     path.parent.mkdir(parents=True, exist_ok=True)
-    shape = (1501, 40) if kind == 'logmel' else (3 if kind == 'clap3' else 15, 512)
+    shapes = {'logmel': (1501, 40), 'clap3': (3, 512),
+              'clap15': (15, 512), 'clap15_temporal': (195, 512)}
+    shape = shapes[kind]
     temporary = path.with_suffix('.tmp.npy')
     features = np.lib.format.open_memmap(temporary, mode='w+', dtype='float32',
                                        shape=(len(indices), *shape))
@@ -135,15 +139,19 @@ def cache(task, kind, group, prefix=False):
             inputs = processor(audio=views, sampling_rate=48000, padding='pad', return_tensors='pt')
             inputs = {key: value.to(CFG['device']) for key, value in inputs.items()}
             with torch.no_grad():
-                if prefix:
-                    cached_prefix, encoded, dimensions = full_with_prefix(model, inputs)
+                if prefix or kind == 'clap15_temporal':
+                    cached_prefix, encoded, dimensions = full_with_prefix(
+                        model, inputs, temporal_readout=kind == 'clap15_temporal')
                     if dimensions != (8, 8):
                         raise ValueError('Unexpected CLAP final-block resolution')
-                    prefixes[start:start + len(batch)] = (
-                        cached_prefix.cpu().numpy().reshape(len(batch), 15, 64, 768))
+                    if prefix:
+                        prefixes[start:start + len(batch)] = (
+                            cached_prefix.cpu().numpy().reshape(len(batch), 15, 64, 768))
                 else:
                     encoded = model.get_audio_features(**inputs)
-                encoded = torch.nn.functional.normalize(encoded, dim=-1).cpu().numpy()
+                if kind != 'clap15_temporal':
+                    encoded = torch.nn.functional.normalize(encoded, dim=-1)
+                encoded = encoded.cpu().numpy()
             features[start:start + len(batch)] = encoded.reshape(len(batch), *shape)
         if (start + len(batch)) % 50 == 0:
             print(f'Cached {task}/{kind}/{group}: {start + len(batch)}/{len(indices)}', flush=True)
@@ -163,7 +171,7 @@ def cache(task, kind, group, prefix=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--task', choices=CFG['tasks'], required=True)
-    parser.add_argument('--features', choices=['logmel', 'clap3', 'clap15'], required=True)
+    parser.add_argument('--features', choices=['logmel', 'clap3', 'clap15', 'clap15_temporal'], required=True)
     parser.add_argument('--split', choices=['trainval', 'test'], required=True)
     parser.add_argument('--prefix', action='store_true',
                         help='Also cache the exact CLAP final-block inputs for LoRA')

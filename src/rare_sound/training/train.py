@@ -45,7 +45,7 @@ def fit_one(task, name, seed):
     torch.set_num_threads(2 if native_logmel else 4)
     runner = ModelRunner(name, seed)
     if runner.tail:
-        frozen, frozen_ids = load_features(task, 'clap15', 'trainval')
+        frozen, frozen_ids = load_features(task, runner.spec.features, 'trainval')
         positions = {int(index): position for position, index in enumerate(frozen_ids)}
         check_ids = train[:2]
         with torch.no_grad():

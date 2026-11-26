@@ -1,0 +1,36 @@
+{
+  "sources": {
+    "research/midway/temporal_linear_baseline/experiment.py": "a47631b57b740576d759c876c5b8d0609560282cee76eec9e33dd99d79d61b83",
+    "research/midway/temporal_linear_baseline/test_experiment.py": "2545e3dbca5723853b44d735523ff99c4e12a89f8800ecbc8a4120554ba95a42",
+    "research/midway/temporal_linear_baseline/PROTOCOL.md": "8ae45c4f852372d27247839880e50d2845f0be95ce185b1c0bce63bd3b458e4b",
+    "rare-sound-presence/data/official30/manifest.json": "cb515c7f11fd03b465b03e0c6d5536900393bf2c8bf0c1c59e2c4cd818540d47",
+    "research/midway/max_context_ablation/experiment.py": "a91dd91a216d5924b5b8ddc03bcf5ce653e1c4c046b479d08a11e71bf34f17e2",
+    "research/midway/max_context_ablation/protocol_lock.json": "6a9135a134a3c359b74fc39a18d73beeb49fcf0bfba37676dec7bf2a30ed2e3e",
+    "research/midway/dense_temporal_readout/protocol_lock.json": "2f2d3c4166005d7f9ef0bda6bb263729daabe65fe942bd252a740a94fe1191d0",
+    "research/midway/dense_temporal_readout/pretest_frozen_files.json": "12fbc123594f825c174c21c4d7dec92a82cdb7ccc797afb745ac90b057418cfd"
+  },
+  "inputs": {
+    "research/midway/dense_temporal_readout/cache/glassbreak/trainval.npy": "edae3ec7d38678fa1f00dfc9d1add038d8401a096d1623b1565361dd324d604a",
+    "research/midway/dense_temporal_readout/cache/gunshot/trainval.npy": "7ab388bddece2c2e19a938b429562a0f4ceb1518ece580c22042ba74483ca746",
+    "research/midway/dense_temporal_readout/cache/babycry/trainval.npy": "18ea893894ee7cf1e4c9c20147f2d32e9dc798a8cd5369d54c628bbeb1bb63e2"
+  },
+  "tasks": [
+    "glassbreak",
+    "gunshot",
+    "babycry"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "arms": [
+    "linear_max"
+  ],
+  "updates": 360,
+  "batch": 32,
+  "microbatch": 4,
+  "validation_every": 24,
+  "head_parameters": 513,
+  "readout_positions": 195
+}
