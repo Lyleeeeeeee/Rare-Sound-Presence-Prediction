@@ -11,6 +11,13 @@ class ModelSpec:
     self_attention: bool = False
     lora: bool = False
     temporal_readout: bool = False
+    lora_target: str = 'encoder'
+
+    @property
+    def input_features(self):
+        if self.lora:
+            return 'clap15_latents' if self.lora_target == 'projection' else 'prefix15'
+        return self.features
 
 
 MODEL_SPECS = {
@@ -25,8 +32,8 @@ MODEL_SPECS = {
         'CLAP temporal + MLP + max, 195 positions', 'clap15_temporal', 'mlp', 15,
         temporal_readout=True),
     'clap_15x4_lora_max': ModelSpec(
-        'LoRA-CLAP temporal + MLP + max, 195 positions', 'clap15_temporal', 'mlp', 15,
-        lora=True, temporal_readout=True),
+        'E: CLAP projection LoRA + MLP + max, 195 positions', 'clap15_temporal', 'mlp', 15,
+        lora=True, temporal_readout=True, lora_target='projection'),
 }
 
 ADDITIONAL_MODEL_SPECS = {
@@ -36,6 +43,9 @@ ADDITIONAL_MODEL_SPECS = {
     'clap_15x4_lora_self_attention_max': ModelSpec(
         'F: LoRA-CLAP global windows + MLP + self-attention + max', 'clap15', 'mlp', 15,
         self_attention=True, lora=True),
+    'clap_15x4_encoder_lora_max': ModelSpec(
+        'Previous E: encoder LoRA + temporal MLP + max', 'clap15_temporal', 'mlp', 15,
+        lora=True, temporal_readout=True),
 }
 
 EXPERIMENTAL_MODEL_SPECS = {

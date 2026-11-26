@@ -19,3 +19,5 @@ CLAP cache types are separate: `clap3` has 3 global embeddings, `clap15` has 15 
 The original challenge evaluates event detection with timing outputs. This repository reports recording-level presence metrics and does not reproduce those leaderboard event scores.
 
 Sources: [development data](https://zenodo.org/records/401395), [evaluation data](https://zenodo.org/records/1160455), [task description](https://dcase.community/challenge2017/task-rare-sound-event-detection).
+
+Main projection E uses `clap15_latents` (195 x 768). Run `cache --features clap15_temporal --latents` to generate this and the projected 195 x 512 reference in one encoder pass. B/C read the projected cache; E learns low-rank changes to the pretrained projection from frozen latents. Additional encoder-LoRA models still use `prefix15`.

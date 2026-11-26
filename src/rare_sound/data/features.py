@@ -86,10 +86,12 @@ def load_features(task, kind, group):
         raise ValueError('Incomplete feature cache')
     if kind == 'clap15_temporal' and features.shape[1:] != (195, 512):
         raise ValueError('Temporal CLAP cache must contain195x512 features per recording')
+    if kind == 'clap15_latents' and features.shape[1:] != (195, 768):
+        raise ValueError('Unprojected CLAP cache must contain195x768 features per recording')
     return features, indices
 
 
-def cache(task, kind, group, prefix=False):
+def cache(task, kind, group, prefix=False, latents=False):
     """Extract a complete split atomically; never rewrite TRAIN/VAL for TEST."""
     from ..training.checkpoints import digest, lock_run, save_json, verify_frozen
 
@@ -98,14 +100,20 @@ def cache(task, kind, group, prefix=False):
         verify_frozen()
     if prefix and kind not in ('clap15', 'clap15_temporal'):
         raise ValueError('--prefix applies only to fine-window CLAP features')
+    if latents and kind != 'clap15_temporal':
+        raise ValueError('--latents requires --features clap15_temporal')
     rows = rows_for(task)
     indices = group_indices(rows, group)
     path, metadata_path = cache_files(task, kind, group)
     prefix_path, prefix_metadata = cache_files(task, 'prefix15', group)
-    if path.exists() and metadata_path.exists() and (not prefix or prefix_metadata.exists()):
+    latent_path, latent_metadata = cache_files(task, 'clap15_latents', group)
+    if (path.exists() and metadata_path.exists() and (not prefix or prefix_metadata.exists())
+            and (not latents or latent_metadata.exists())):
         load_features(task, kind, group)
         if prefix:
             load_features(task, 'prefix15', group)
+        if latents:
+            load_features(task, 'clap15_latents', group)
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     shapes = {'logmel': (1501, 40), 'clap3': (3, 512),
@@ -115,6 +123,11 @@ def cache(task, kind, group, prefix=False):
     features = np.lib.format.open_memmap(temporary, mode='w+', dtype='float32',
                                        shape=(len(indices), *shape))
     prefixes = None
+    latent_cache = None
+    if latents:
+        latent_path.parent.mkdir(parents=True, exist_ok=True)
+        latent_cache = np.lib.format.open_memmap(latent_path.with_suffix('.tmp.npy'), mode='w+',
+                    dtype='float32', shape=(len(indices), 195, 768))
     if prefix:
         prefix_path.parent.mkdir(parents=True, exist_ok=True)
         prefixes = np.lib.format.open_memmap(prefix_path.with_suffix('.tmp.npy'), mode='w+',
@@ -140,13 +153,17 @@ def cache(task, kind, group, prefix=False):
             inputs = {key: value.to(CFG['device']) for key, value in inputs.items()}
             with torch.no_grad():
                 if prefix or kind == 'clap15_temporal':
-                    cached_prefix, encoded, dimensions = full_with_prefix(
-                        model, inputs, temporal_readout=kind == 'clap15_temporal')
+                    result = full_with_prefix(model, inputs, temporal_readout=kind == 'clap15_temporal',
+                                              return_latents=latents)
+                    cached_prefix, encoded, dimensions = result[:3]
                     if dimensions != (8, 8):
                         raise ValueError('Unexpected CLAP final-block resolution')
                     if prefix:
                         prefixes[start:start + len(batch)] = (
                             cached_prefix.cpu().numpy().reshape(len(batch), 15, 64, 768))
+                    if latents:
+                        latent_cache[start:start + len(batch)] = (
+                            result[3].cpu().numpy().reshape(len(batch), 195, 768))
                 else:
                     encoded = model.get_audio_features(**inputs)
                 if kind != 'clap15_temporal':
@@ -166,6 +183,11 @@ def cache(task, kind, group, prefix=False):
         del prefixes
         prefix_path.with_suffix('.tmp.npy').replace(prefix_path)
         save_json(prefix_metadata, dict(files=metadata['files'], feature_sha256=digest(prefix_path)))
+    if latents:
+        latent_cache.flush()
+        del latent_cache
+        latent_path.with_suffix('.tmp.npy').replace(latent_path)
+        save_json(latent_metadata, dict(files=metadata['files'], feature_sha256=digest(latent_path)))
 
 
 def main():
@@ -175,5 +197,7 @@ def main():
     parser.add_argument('--split', choices=['trainval', 'test'], required=True)
     parser.add_argument('--prefix', action='store_true',
                         help='Also cache the exact CLAP final-block inputs for LoRA')
+    parser.add_argument('--latents', action='store_true',
+                        help='Also cache195x768 frozen temporal latents for projection LoRA')
     args = parser.parse_args()
-    cache(args.task, args.features, args.split, args.prefix)
+    cache(args.task, args.features, args.split, args.prefix, args.latents)

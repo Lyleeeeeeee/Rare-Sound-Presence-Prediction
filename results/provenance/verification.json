@@ -2,8 +2,8 @@
   "status": "passed",
   "main_models": 7,
   "main_fits": 63,
-  "additional_models": 3,
-  "additional_fits": 27,
+  "additional_models": 4,
+  "additional_fits": 36,
   "fits": [
     {
       "folder": "main",
@@ -583,6 +583,30 @@
     },
     {
       "folder": "additional",
+      "task": "glassbreak",
+      "model": "clap_15x4_encoder_lora_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "folder": "additional",
+      "task": "glassbreak",
+      "model": "clap_15x4_encoder_lora_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "folder": "additional",
+      "task": "glassbreak",
+      "model": "clap_15x4_encoder_lora_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "folder": "additional",
       "task": "gunshot",
       "model": "clap_3x10_linear_max",
       "seed": 0,
@@ -655,6 +679,30 @@
     },
     {
       "folder": "additional",
+      "task": "gunshot",
+      "model": "clap_15x4_encoder_lora_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "folder": "additional",
+      "task": "gunshot",
+      "model": "clap_15x4_encoder_lora_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "folder": "additional",
+      "task": "gunshot",
+      "model": "clap_15x4_encoder_lora_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "folder": "additional",
       "task": "babycry",
       "model": "clap_3x10_linear_max",
       "seed": 0,
@@ -721,6 +769,30 @@
       "folder": "additional",
       "task": "babycry",
       "model": "clap_15x4_lora_self_attention_max",
+      "seed": 2,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "folder": "additional",
+      "task": "babycry",
+      "model": "clap_15x4_encoder_lora_max",
+      "seed": 0,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "folder": "additional",
+      "task": "babycry",
+      "model": "clap_15x4_encoder_lora_max",
+      "seed": 1,
+      "thresholds_recomputed": true,
+      "test_ranking_and_decisions_recomputed": true
+    },
+    {
+      "folder": "additional",
+      "task": "babycry",
+      "model": "clap_15x4_encoder_lora_max",
       "seed": 2,
       "thresholds_recomputed": true,
       "test_ranking_and_decisions_recomputed": true
@@ -729,6 +801,8 @@
   "saved_main_fit_logs": 63,
   "baseline_curve_runs": 36,
   "classification_and_ranking_metrics_recomputed": true,
+  "archived_E_records_exactly_preserved": true,
+  "unchanged_other_models": true,
   "official_file_ids_and_labels_unchanged": true,
-  "note": "B/C/E temporal main results; A/D/F preserved separately. All90 TEST/VAL pairs independently checked."
+  "note": "Projection LoRA promoted to E by user choice. Seed variation and negative paired seed retained; not a stability claim."
 }

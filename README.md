@@ -10,11 +10,11 @@ The main comparison contains **seven models**: four log-mel baselines (2017-styl
 |---|---|---:|
 | B | Frozen CLAP temporal features + linear + max | 513 |
 | C | Frozen CLAP temporal features + MLP + max | 65,793 |
-| E | Same temporal MLP/max with final-block query/value LoRA | 78,081 |
+| E | Frozen encoder; projection LoRA + temporal MLP/max | 75,009 |
 
 All three use 15 overlapping four-second views. CLAP's final temporal map supplies 13 valid positions per view; a shared classifier scores all 195 positions and max combines logits before sigmoid. Padding anchors are excluded. This adds no timing supervision. Positions have contextual receptive fields and are not independent short crops.
 
-[Main table](results/summary.md) contains the four baselines and B/C/E only. [Additional results](results/additional/README.md) preserve A (three global chunks), D (global-window self-attention) and F (global-window self-attention plus LoRA). Their existing scores are retained without new training. The previous global-readout B/C/E remain in Git history.
+[Main table](results/summary.md) contains the four baselines and B/C/E only. [Additional results](results/additional/README.md) preserve A (three global chunks), D (global-window self-attention), F (global-window self-attention plus LoRA), and the previous encoder-LoRA E. Their existing scores are retained without new training. Main E is now the audited projection-LoRA version (92.60 +/- 0.80% accuracy); the previous E remains at 92.13 +/- 0.53% in the additional table. Paired seed gains are +1.67, +0.67 and -0.93 percentage points, so this promotion does not establish a consistent win across seeds. The previous global-readout B/C/E remain in Git history.
 
 ## Repository map
 
@@ -45,7 +45,7 @@ python run.py models
 python run.py models --all
 ```
 
-Set `archive_dir` to the downloaded official ZIPs and `clap_model_dir` to the complete local [laion/clap-htsat-unfused checkpoint](https://huggingface.co/laion/clap-htsat-unfused). Relative paths resolve from the repository root. `models` lists the seven main models; `--all` also lists A/D/F and the historical experimental implementations.
+Set `archive_dir` to the downloaded official ZIPs and `clap_model_dir` to the complete local [laion/clap-htsat-unfused checkpoint](https://huggingface.co/laion/clap-htsat-unfused). Relative paths resolve from the repository root. `models` lists the seven main models; `--all` also lists A/D/F, the archived encoder E and the historical experimental implementations.
 
 ```bash
 python run.py assets --list
@@ -64,38 +64,38 @@ python run.py report --snapshot
 python run.py report --snapshot --additional
 ```
 
-These read included probabilities and write seven-model and A/D/F tables under separate report directories. No audio, weights or retraining are needed. See [results instructions](results/README.md) for the unchanged four-baseline figures.
+These read included probabilities and write seven-model and additional-result tables under separate report directories. No audio, weights or retraining are needed. See [results instructions](results/README.md) for the unchanged four-baseline figures.
 
 ## Train the main seven models
 
-Use a fresh output directory after updating source. The source/config/data fingerprint rejects reuse of incompatible runs. Prepare both `logmel` and `clap15_temporal` caches for TRAIN/VAL; add `--prefix` to the temporal cache for E:
+Use a fresh output directory after updating source. The source/config/data fingerprint rejects reuse of incompatible runs. Prepare both `logmel` and `clap15_temporal` caches for TRAIN/VAL; add `--latents` to create E's frozen 768-dimensional inputs in the same encoder pass:
 
 ```bash
 for task in glassbreak gunshot babycry; do
   python run.py --run-dir runs/main_temporal --device mps cache --task "$task" --features logmel --split trainval
-  python run.py --run-dir runs/main_temporal --device mps cache --task "$task" --features clap15_temporal --split trainval --prefix
+  python run.py --run-dir runs/main_temporal --device mps cache --task "$task" --features clap15_temporal --split trainval --latents
 done
 python run.py --run-dir runs/main_temporal --device mps train
 python run.py --run-dir runs/main_temporal --device mps freeze
 for task in glassbreak gunshot babycry; do
   python run.py --run-dir runs/main_temporal --device mps cache --task "$task" --features logmel --split test
-  python run.py --run-dir runs/main_temporal --device mps cache --task "$task" --features clap15_temporal --split test --prefix
+  python run.py --run-dir runs/main_temporal --device mps cache --task "$task" --features clap15_temporal --split test --latents
 done
 python run.py --run-dir runs/main_temporal --device mps evaluate
 python run.py --run-dir runs/main_temporal report
 ```
 
-All configured fits must finish before TEST extraction/evaluation. For a single fit, add e.g. `train --task glassbreak --model clap_15x4_linear_max --seed 0`. Four-baseline-only runs can select `configs/baselines.json` with `RARE_SOUND_EXPERIMENT_CONFIG` and prepare only log-mel features. Optional A/D/F runs use `configs/additional.json`, their global `clap3`/`clap15` caches and a separate run directory.
+All configured fits must finish before TEST extraction/evaluation. For a single fit, add e.g. `train --task glassbreak --model clap_15x4_linear_max --seed 0`. Four-baseline-only runs can select `configs/baselines.json` with `RARE_SOUND_EXPERIMENT_CONFIG` and prepare only log-mel features. Optional additional-model runs use `configs/additional.json`, their global `clap3`/`clap15` caches and a separate run directory.
 
-The temporal cache stores 195 x 512 vectors per recording. E's shared frozen prefix remains 15 x 64 x 768 (about 12.3 GiB across the complete dataset). Old 15-vector global caches have a distinct name and cannot substitute for the temporal cache.
+The projected temporal cache stores 195 x 512 vectors for B/C and zero-adapter checks. `--latents` also stores 195 x 768 frozen vectors for E before projection, in the same encoder pass. Main E needs no encoder prefix. Additional encoder-LoRA models retain the original prefix workflow. Cache kinds are distinct and protocol fingerprints reject stale inputs.
 
 ## Protocol and interpretation
 
 - Official TRAIN/VAL/TEST are devtrain/devtest/evaltest. Glass/gunshot have 500/500/500 recordings; baby cry has 491/496/500 after the official correction. TEST is balanced per task. No new mixtures or interference are added.
 - Three paired seeds (0/1/2), 360 AdamW updates, effective batch 32. Head LR 0.001, adapter LR 0.0001, weight decay 0.0001. CLAP microbatch is four recordings.
 - Highest VAL AP selects the earliest best checkpoint. Accuracy and low-FPR thresholds use VAL only. Reported TEST FPR need not satisfy the VAL constraint.
-- B versus C changes the head on identical frozen features; C versus E tests the same LoRA configuration on identical temporal readout. A/D/F retain different global inputs and are not isolated temporal-context ablations against C.
-- Native models and encoder adaptation use Apple MPS; small frozen CLAP heads use CPU. Logged cached-fit timings omit initial backbone extraction and are not end-to-end inference benchmarks.
+- B versus C changes the head on identical frozen features; C versus E tests projection adaptation on the same temporal readout. Main E freezes the encoder and adapts both pretrained projection linear layers (rank 4, alpha 4; 9,216 adapter parameters). A/D/F retain different global inputs; archived E retains temporal inputs with encoder adaptation.
+- Native models and encoder/projection adaptation use Apple MPS; small frozen CLAP heads use CPU. Logged cached-fit timings omit initial backbone extraction and are not end-to-end inference benchmarks.
 - Three-seed SD measures optimization variation, not independent-source uncertainty. TEST has been examined during earlier project work; CLAP pretraining overlap has not been audited. Presence metrics are not the original event-localization leaderboard scores.
 
 ## References

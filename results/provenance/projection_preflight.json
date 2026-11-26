@@ -1,0 +1,106 @@
+{
+  "mps": true,
+  "head_parameters": 65793,
+  "adapter_parameters": 9216,
+  "records": [
+    {
+      "task": "glassbreak",
+      "files": [
+        "mixture_devtrain_glassbreak_001_1b64910e70b60369e097924340bd72d7.wav",
+        "mixture_devtrain_glassbreak_000_d89a6bc22fba3b6efcb7b618ebed92cd.wav"
+      ],
+      "zero_adapter_error": 0.0,
+      "gradient_audit": [
+        {
+          "projection.linear1.A": 0.0,
+          "projection.linear1.B": 0.004765588324517012,
+          "projection.linear2.A": 0.0,
+          "projection.linear2.B": 0.00501185841858387
+        },
+        {
+          "projection.linear1.A": 0.00018710207950789481,
+          "projection.linear1.B": 0.004896929953247309,
+          "projection.linear2.A": 0.00034269384923391044,
+          "projection.linear2.B": 0.003985925577580929
+        },
+        {
+          "projection.linear1.A": 0.00029651590739376843,
+          "projection.linear1.B": 0.006449674256145954,
+          "projection.linear2.A": 0.0005842495593242347,
+          "projection.linear2.B": 0.005730820819735527
+        }
+      ],
+      "two_record_microstep_seconds": [
+        0.9296062090434134,
+        0.0055724590783938766,
+        0.0048838750226423144
+      ]
+    },
+    {
+      "task": "gunshot",
+      "files": [
+        "mixture_devtrain_gunshot_000_678050f1b20b7c12dbe609ab06c4e458.wav",
+        "mixture_devtrain_gunshot_002_590314a2effaf3df7b5805de44f34b05.wav"
+      ],
+      "zero_adapter_error": 0.0,
+      "gradient_audit": [
+        {
+          "projection.linear1.A": 0.0,
+          "projection.linear1.B": 0.005340046249330044,
+          "projection.linear2.A": 0.0,
+          "projection.linear2.B": 0.004214057233184576
+        },
+        {
+          "projection.linear1.A": 0.00015472364611923695,
+          "projection.linear1.B": 0.006653056014329195,
+          "projection.linear2.A": 0.00031659496016800404,
+          "projection.linear2.B": 0.008489156141877174
+        },
+        {
+          "projection.linear1.A": 0.00023069790040608495,
+          "projection.linear1.B": 0.0050066737458109856,
+          "projection.linear2.A": 0.0003470254596322775,
+          "projection.linear2.B": 0.0030312547460198402
+        }
+      ],
+      "two_record_microstep_seconds": [
+        0.02968787495046854,
+        0.004106707987375557,
+        0.0033230410190299153
+      ]
+    },
+    {
+      "task": "babycry",
+      "files": [
+        "mixture_devtrain_babycry_002_4f125ae66e568740491c222c1e1232e4.wav",
+        "mixture_devtrain_babycry_000_07a75692b15446e9fbf6cc3afaf96097.wav"
+      ],
+      "zero_adapter_error": 0.0,
+      "gradient_audit": [
+        {
+          "projection.linear1.A": 0.0,
+          "projection.linear1.B": 0.0039635407738387585,
+          "projection.linear2.A": 0.0,
+          "projection.linear2.B": 0.003017666982486844
+        },
+        {
+          "projection.linear1.A": 0.00014001925592310727,
+          "projection.linear1.B": 0.006334316451102495,
+          "projection.linear2.A": 0.00022085012460593134,
+          "projection.linear2.B": 0.006460276897996664
+        },
+        {
+          "projection.linear1.A": 0.0001879877963801846,
+          "projection.linear1.B": 0.0027959963772445917,
+          "projection.linear2.A": 0.00043044256744906306,
+          "projection.linear2.B": 0.004246472381055355
+        }
+      ],
+      "two_record_microstep_seconds": [
+        0.0329931250307709,
+        0.0034687500447034836,
+        0.0055900419829413295
+      ]
+    }
+  ]
+}

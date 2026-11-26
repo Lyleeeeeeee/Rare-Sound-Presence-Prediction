@@ -652,5 +652,88 @@
       }
     },
     "note": "B/C/E use identical195-position temporal features. A/D/F preserve their earlier global inputs."
+  },
+  "projection_E_promotion": {
+    "parent_commit": "a2730aaf81e54a671dd11a569fcb0701af47b31c",
+    "main_model": "clap_15x4_lora_max",
+    "archived_encoder_model": "clap_15x4_encoder_lora_max",
+    "main_models": [
+      "mlp_2017",
+      "cnn_2017",
+      "lim_1d_crnn",
+      "phan_dnn",
+      "clap_15x4_linear_max",
+      "clap_15x4_mlp_max",
+      "clap_15x4_lora_max"
+    ],
+    "additional_models": [
+      "clap_3x10_linear_max",
+      "clap_15x4_self_attention_max",
+      "clap_15x4_lora_self_attention_max",
+      "clap_15x4_encoder_lora_max"
+    ],
+    "main_fits": 63,
+    "additional_fits": 36,
+    "head_parameters": 65793,
+    "adapter_parameters": 9216,
+    "source_protocol_sha256": "df588055f18b2da7ccb8b7532f98667874766b541f231eb3ea6b3a250125ab08",
+    "source_freeze_sha256": "d435cccb5b2bfee34cd7ea9b6de413b0cac9e0674ef73a61d064926c013fa4f6",
+    "fits": [
+      {
+        "task": "glassbreak",
+        "seed": 0,
+        "fit_sha256": "63d988d7658db4b6ee31d9cefeae81f57a56a2d3cee9d3bb71217890c1b60279",
+        "checkpoint_sha256": "1cb1304ec940395ea5026a560fbd544307e977d22a8ecabc99fcdb4cf9b9088f"
+      },
+      {
+        "task": "glassbreak",
+        "seed": 1,
+        "fit_sha256": "c3dd7190333742e984a3ee86971f619ee95bb8d240f3ed08498be7bf5a23c65e",
+        "checkpoint_sha256": "7765744dec9a73d8e9102c2eca8e7fdf0374fc26a6b9874f8c73f96d0ad54b5a"
+      },
+      {
+        "task": "glassbreak",
+        "seed": 2,
+        "fit_sha256": "036869bdf3a16613a0c54847c7cb209087da388ee8fd0fe828f49f0c0fe5d3c0",
+        "checkpoint_sha256": "4758e4b4c45c871dbe4bd92cbb91b6b1361cb9d9913ef40548775ae3b40518e5"
+      },
+      {
+        "task": "gunshot",
+        "seed": 0,
+        "fit_sha256": "22d4ffff74233136203994f2d13deb8780dc14eb964779e58a802abc19516257",
+        "checkpoint_sha256": "72eee8c9e31801a50e59b9e72eba648000f342770bdcabc840e8044928816ce6"
+      },
+      {
+        "task": "gunshot",
+        "seed": 1,
+        "fit_sha256": "91f7eb7fa2432a1e3c320d150a5e7cec30d976f7a74a94040844650fa921b470",
+        "checkpoint_sha256": "545b94637073fb2871da0e9a007c9e34f9b85b0b52e287a1ea94f3ea647c4090"
+      },
+      {
+        "task": "gunshot",
+        "seed": 2,
+        "fit_sha256": "a7ebc664675cdd42bce7ff6bf3aa58f20e0349d1d9db61612db1b65f45539ed5",
+        "checkpoint_sha256": "259c1030f7dcacc83a7e4b2a6f08511539a92d15927c889fe02e8e870fdfc153"
+      },
+      {
+        "task": "babycry",
+        "seed": 0,
+        "fit_sha256": "5bdd48ebf76e542ad8a5dd11b1c85654bfe4a80407a7fb74619acb029ef3c361",
+        "checkpoint_sha256": "93ba67285fc68da837b4d8359a8c98bf58a3d3b96ebf9d960842e3947bf760fb"
+      },
+      {
+        "task": "babycry",
+        "seed": 1,
+        "fit_sha256": "3248fb7dec33149191095e4e81b4c8ad638890202836124022f90a22748fbfc1",
+        "checkpoint_sha256": "9faeb262f5c3565a447d9b0c41fac8e2912568fda46ec3b00a8c1432ee0d1540"
+      },
+      {
+        "task": "babycry",
+        "seed": 2,
+        "fit_sha256": "78959b0dfd4f000401401936fcbfabf535663b24ca4636d67f23465bfb2e1220",
+        "checkpoint_sha256": "5cd295980681230edbdb24fcf8a34cb8f6052a36bbd78cd04080a39efbcccca6"
+      }
+    ],
+    "note": "User selected higher-mean candidate; paired gains +1.67,+0.67,-0.93pp do not establish a consistent win."
   }
 }

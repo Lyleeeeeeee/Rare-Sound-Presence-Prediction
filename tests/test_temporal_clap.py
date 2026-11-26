@@ -66,7 +66,7 @@ class TemporalClapTests(unittest.TestCase):
         self.temporal()
         from rare_sound.models.runner import ModelRunner
         runner = ModelRunner.__new__(ModelRunner)
-        runner.spec = MODEL_SPECS['clap_15x4_lora_max']
+        runner.spec = MODEL_SPECS['clap_15x4_encoder_lora_max']
         runner.device = 'cpu'
         runner.tail = lambda prefix: torch.ones(len(prefix), 13, 512)
         from unittest.mock import patch

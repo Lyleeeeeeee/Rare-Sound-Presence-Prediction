@@ -5,7 +5,7 @@ import math
 import torch
 from torch import nn
 from transformers import ClapModel
-from .temporal import project_temporal, unfold_map
+from .temporal import temporal_latents, unfold_map
 
 
 class LoRALinear(nn.Module):
@@ -44,7 +44,9 @@ def load_full(path):
     return model
 
 
-def full_with_prefix(model, inputs, temporal_readout=False):
+def full_with_prefix(model, inputs, temporal_readout=False, return_latents=False):
+    if return_latents and not temporal_readout:
+        raise ValueError('Unprojected latents require temporal readout')
     captured = {}
     block = model.audio_model.audio_encoder.layers[3].blocks[1]
 
@@ -56,12 +58,14 @@ def full_with_prefix(model, inputs, temporal_readout=False):
         with torch.no_grad():
             if temporal_readout:
                 outputs = model.audio_model(**inputs)
-                features = project_temporal(outputs.last_hidden_state, model.audio_projection)
+                latents = temporal_latents(outputs.last_hidden_state)
+                features = nn.functional.normalize(model.audio_projection(latents), dim=-1)
             else:
                 features = model.get_audio_features(**inputs)
     finally:
         handle.remove()
-    return captured["prefix"], features, captured["dimensions"]
+    result = (captured["prefix"], features, captured["dimensions"])
+    return (*result, latents) if return_latents else result
 
 
 class AudioTail(nn.Module):
@@ -94,7 +98,7 @@ class AudioTail(nn.Module):
     def forward(self, prefix):
         h = self.feature_map(prefix)
         if self.temporal_readout:
-            return project_temporal(h, self.projection)
+            return nn.functional.normalize(self.projection(temporal_latents(h)), dim=-1)
         latent = self.pool(torch.flatten(h, 2)).flatten(1)
         return torch.nn.functional.normalize(self.projection(latent), dim=-1)
 

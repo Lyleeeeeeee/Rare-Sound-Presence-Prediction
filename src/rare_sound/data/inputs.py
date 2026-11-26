@@ -10,7 +10,7 @@ class Inputs:
     """Map global recording indices to a single complete, read-only split cache."""
 
     def __init__(self, task, spec, group, normalizer=None):
-        kind = 'prefix15' if spec.lora else spec.features
+        kind = spec.input_features
         self.features, indices = load_features(task, kind, group)
         self.positions = {int(index): position for position, index in enumerate(indices)}
         self.normalizer = normalizer

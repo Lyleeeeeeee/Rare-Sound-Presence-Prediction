@@ -35,10 +35,14 @@ def valid_time_indices(duration=4.):
     return indices
 
 
-def project_temporal(feature_map, projection, duration=4.):
-    """Average frequency only, discard padding anchors, then share projection."""
+def temporal_latents(feature_map, duration=4.):
+    """Average frequency and retain real-audio anchors before projection."""
     if feature_map.ndim != 4 or feature_map.shape[2:] != (2, 32):
         raise ValueError('Expected CLAP final map [batch, channels, 2, 32]')
     indices = torch.as_tensor(valid_time_indices(duration), device=feature_map.device)
-    temporal = feature_map.mean(dim=2).index_select(2, indices).transpose(1, 2)
-    return nn.functional.normalize(projection(temporal), dim=-1)
+    return feature_map.mean(dim=2).index_select(2, indices).transpose(1, 2)
+
+
+def project_temporal(feature_map, projection, duration=4.):
+    """Use the same pretrained projection for every retained temporal anchor."""
+    return nn.functional.normalize(projection(temporal_latents(feature_map, duration)), dim=-1)

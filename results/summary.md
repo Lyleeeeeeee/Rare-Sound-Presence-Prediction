@@ -10,7 +10,7 @@ All values are percentages. Results average three independent seeds (0/1/2); the
 | Phan-DNN (presence adaptation) | 92.80 | 80.87 | 81.60 | 85.09 +/- 0.23 | 83.37 | 94.34 | 93.36 |
 | B: CLAP temporal + linear + max, 195 positions | 86.47 | 80.67 | 95.67 | 87.60 +/- 0.24 | 87.08 | 95.47 | 94.79 |
 | CLAP temporal + MLP + max, 195 positions | 91.33 | 86.13 | 98.80 | 92.09 +/- 0.32 | 91.74 | 97.78 | 97.31 |
-| LoRA-CLAP temporal + MLP + max, 195 positions | 91.13 | 86.67 | 98.60 | 92.13 +/- 0.53 | 91.80 | 97.79 | 97.31 |
+| E: CLAP projection LoRA + MLP + max, 195 positions | 91.67 | 87.33 | 98.80 | 92.60 +/- 0.80 | 92.29 | 97.92 | 97.47 |
 
 ## Low false-positive operating points
 
@@ -24,4 +24,4 @@ VAL1 and VAL5 thresholds are selected on validation data at at most 1% and 5% FP
 | Phan-DNN (presence adaptation) | 65.60 / 1.91 | 75.78 / 5.11 |
 | B: CLAP temporal + linear + max, 195 positions | 67.51 / 1.20 | 78.71 / 6.18 |
 | CLAP temporal + MLP + max, 195 positions | 78.44 / 0.93 | 87.33 / 4.93 |
-| LoRA-CLAP temporal + MLP + max, 195 positions | 77.16 / 1.29 | 88.00 / 5.20 |
+| E: CLAP projection LoRA + MLP + max, 195 positions | 77.78 / 0.62 | 88.36 / 3.42 |

@@ -8,7 +8,8 @@
   "models": [
     "clap_3x10_linear_max",
     "clap_15x4_self_attention_max",
-    "clap_15x4_lora_self_attention_max"
+    "clap_15x4_lora_self_attention_max",
+    "clap_15x4_encoder_lora_max"
   ],
   "seeds": [
     0,

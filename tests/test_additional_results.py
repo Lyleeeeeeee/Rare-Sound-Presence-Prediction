@@ -1,4 +1,4 @@
-"""Main BCE results and preserved A/D/F comparisons have independent coverage."""
+"""Main BCE results and preserved A/D/F/encoder-E comparisons have independent coverage."""
 import json
 from pathlib import Path
 import unittest
@@ -15,7 +15,7 @@ class AdditionalResultsTests(unittest.TestCase):
         for task in ['glassbreak', 'gunshot', 'babycry']:
             main[task] = json.loads((ROOT/'results/predictions'/f'{task}.json').read_text())
             path = ROOT/'results/additional/predictions'/f'{task}.json'
-            self.assertTrue(path.exists(), 'Additional A/D/F snapshot has not been organized')
+            self.assertTrue(path.exists(), 'Additional snapshot has not been organized')
             extra[task] = json.loads(path.read_text())
             self.assertEqual(main[task]['files'], extra[task]['files'])
             self.assertEqual(main[task]['labels'], extra[task]['labels'])
@@ -23,13 +23,13 @@ class AdditionalResultsTests(unittest.TestCase):
             self.assertEqual({r['model'] for r in extra[task]['results']}, set(ADDITIONAL_MODEL_SPECS))
         self.assertEqual(len(summarize(main)), 28)
         methods = {name: spec.label for name, spec in ADDITIONAL_MODEL_SPECS.items()}
-        self.assertEqual(len(summarize(extra, methods=methods)), 12)
+        self.assertEqual(len(summarize(extra, methods=methods)), 16)
         with self.assertRaises(ValueError):
             summarize(extra)
 
     def test_additional_architectures_preserve_recorded_capacity(self):
         self.assertFalse(set(MODEL_SPECS) & set(ADDITIONAL_MODEL_SPECS))
-        for name, expected in zip(ADDITIONAL_MODEL_SPECS, [513, 132097, 132097]):
+        for name, expected in zip(ADDITIONAL_MODEL_SPECS, [513, 132097, 132097, 65793]):
             self.assertEqual(sum(p.numel() for p in build_classifier(name, 0).parameters()), expected)
 
 

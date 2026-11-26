@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "fits": 9,
+  "controls": 18,
+  "predictions_checked": 9,
+  "frozen_files_unchanged": true,
+  "exact_test_ids_and_labels": true,
+  "matched_head_initialization": true,
+  "matched_sample_schedules": true,
+  "projection_adapter_initialization_recomputed": true,
+  "independent_metrics": true,
+  "independent_val_thresholds": true,
+  "val_only_checkpoint_selection": true,
+  "lower_trainable_parameter_count": true
+}

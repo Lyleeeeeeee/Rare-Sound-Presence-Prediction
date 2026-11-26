@@ -26,7 +26,7 @@ class CleanupContractTests(unittest.TestCase):
         with patch.dict(CFG, device='cpu'), \
              patch('rare_sound.models.lora.load_full', return_value=torch.nn.Identity()), \
              patch('rare_sound.models.lora.AudioTail', return_value=FakeTail()):
-            runner = ModelRunner('clap_15x4_lora_max', 0)
+            runner = ModelRunner('clap_15x4_encoder_lora_max', 0)
             logits = runner.logits(torch.zeros(2, 15, 64, 768))
             self.assertEqual(logits.shape, (2,))
             self.assertTrue(torch.isfinite(logits).all())
