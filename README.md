@@ -153,4 +153,4 @@ No audio waveforms, model weights, feature caches, or trained checkpoints are tr
 
 ## Availability and attribution
 
-This is the private course-project research archive. Data and pretrained weights retain their original terms; sharing of course code, recording metadata, and collaboration history requires appropriate permission. The public [portfolio summary](https://github.com/Lyleeeeeeee/rare-sound-presence) presents the high-level research result without distributing the original submission.
+This repository documents a collaborative Fall 2026 research project by Feng Lin and Yixin Huang. It includes the implementation, experiment configuration, evaluation summaries, and reproducibility metadata. No raw audio, pretrained model weights, or trained checkpoints are bundled. Obtain the recordings from their original [development](https://zenodo.org/records/401395) and [evaluation](https://zenodo.org/records/1160455) sources and follow the relevant dataset and model licenses. The presence of source code in this repository does not grant additional rights to third-party materials.
